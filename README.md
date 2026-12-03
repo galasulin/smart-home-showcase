@@ -8,7 +8,7 @@
 
 🇬🇧 English · 🇮🇱 [עברית](README.he.md)
 
-![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.9-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)
+![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.11-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Vision_AI-Google_Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![Zigbee](https://img.shields.io/badge/Zigbee2MQTT-local_mesh-FFC135?style=for-the-badge&logo=zigbee&logoColor=black)
 ![Telegram](https://img.shields.io/badge/Telegram-command_center-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
@@ -25,7 +25,7 @@
 
 </div>
 
-> **Showcase repository.** It documents how the house works and why it was built that way. Nothing here connects to the real home. No camera frames, floor plan, location, names, serials, account numbers or chat IDs are published. The live demo is a faithful recreation that runs on demo data: click the dashboard, fire a simulated missile alert, and run the door-camera AI on seven hallway scenarios.
+> **Showcase repository.** It documents how the house works and why it was built that way. Nothing here connects to the real home. No camera frames, floor-plan file or dimensions, location, names, serials, account numbers or chat IDs are published. The live demo is a faithful recreation that runs on demo data: click the dashboard, fire a simulated missile alert, and run the door-camera AI on seven hallway scenarios.
 
 ## At a glance
 
@@ -33,12 +33,12 @@
 |---|---|
 | **Type** | Smart-home system (Home Assistant OS) + interactive showcase site |
 | **Status** | Running 24/7 in a real apartment |
-| **Stack** | Home Assistant 2026.9 · Zigbee2MQTT · Mosquitto · Frigate · go2rtc · LLM Vision + Gemini · Telegram |
+| **Stack** | Home Assistant 2026.11 · Zigbee2MQTT · Mosquitto · Frigate · go2rtc · LLM Vision + Gemini · Telegram |
 | **My role** | Design, hardware, automations, dashboards, AI prompts, this showcase |
 | **Live demo** | [galasulin.github.io/smart-home-showcase](https://galasulin.github.io/smart-home-showcase/) |
 | **Languages** | Hebrew (UI, voice, notifications) · English (docs, examples) |
 
-| 669 | 80+ | 54 | 39 | 11 | 12 |
+| 762 | 91 | 59 | 38 | 11 | 12 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | **entities** | **automations** | **integrations** | **HACS components** | **add-ons** | **dashboard views** |
 
@@ -63,6 +63,29 @@
 </table>
 
 <sub>Real screenshots of the running system, captured card by card. Before capture, people's names, IP addresses and bill amounts were replaced in the page, and the real floor plan was swapped for an illustration. The alert dashboard is a recreation, since a real alert can't be staged on demand. Backgrounds: the <a href="https://github.com/willsanderson/Hemma">Hemma</a> demo image (MIT) and an original illustration.</sub>
+
+### Dashboard V4 (December 2026)
+
+<table>
+<tr>
+<td width="20%" valign="top"><a href="assets/v4/v4-01-home.webp"><img src="assets/v4/v4-01-home.webp" width="100%"></a><br><sub><b>Home</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-02-home-plan.webp"><img src="assets/v4/v4-02-home-plan.webp" width="100%"></a><br><sub><b>Rooms at a glance</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-03-lock-climate.webp"><img src="assets/v4/v4-03-lock-climate.webp" width="100%"></a><br><sub><b>Lock and climate</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-04-shutters.webp"><img src="assets/v4/v4-04-shutters.webp" width="100%"></a><br><sub><b>Shutters</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-05-room-parents.webp"><img src="assets/v4/v4-05-room-parents.webp" width="100%"></a><br><sub><b>Parents' room</b></sub></td>
+</tr>
+<tr>
+<td width="20%" valign="top"><a href="assets/v4/v4-06-room-kids.webp"><img src="assets/v4/v4-06-room-kids.webp" width="100%"></a><br><sub><b>Kids' room</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-07-room-salon.webp"><img src="assets/v4/v4-07-room-salon.webp" width="100%"></a><br><sub><b>Living room</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-08-electricity.webp"><img src="assets/v4/v4-08-electricity.webp" width="100%"></a><br><sub><b>Electricity</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-09-power-by-device.webp"><img src="assets/v4/v4-09-power-by-device.webp" width="100%"></a><br><sub><b>Cost by device</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-10-floorplan.webp"><img src="assets/v4/v4-10-floorplan.webp" width="100%"></a><br><sub><b>Floor plan overlay</b></sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="assets/v4/model-3d.gif" alt="Live 3D model of the apartment" width="560"></p>
+
+<sub>Phone-size screenshots of the running dashboard. Before capture, children's names became "Kids' room", the IP address and site names were replaced, camera cards were hidden, and every number on the electricity screens was replaced with a demo value. The 3D model is a render of the custom card with demo states; the plan file, the PDF and the dimensions are not published.</sub>
 
 ## What it is
 
@@ -96,7 +119,7 @@ Devices sit at the bottom: a local Zigbee mesh, cameras, and a handful of Wi-Fi 
 |---|---|
 | **Devices** | Zigbee mesh (mmWave + PIR radars, temperature/humidity, 6 shutter motors, wall switches), doorbell + indoor cameras, smart lock, AC, 2 robot vacuums, TVs, IR/RF hub, intercom, Matter |
 | **Local transport** | Zigbee2MQTT → Mosquitto MQTT · go2rtc / WebRTC for low-latency video · **Frigate NVR** for on-LAN object detection |
-| **Core** | 80+ automations (`mode` / `max_exceeded` chosen per job) · 5 scripts · counters, timers, 30-day `statistics` sensors, groups · automatic backups |
+| **Core** | 91 automations (`mode` / `max_exceeded` chosen per job) · 7 scripts · counters, timers, 30-day `statistics` sensors, groups · automatic backups |
 | **AI** | LLM Vision → Google Gemini: `stream_analyzer` (door), `image_analyzer` (Telegram looks), timeline + digests |
 | **Outputs** | Telegram bot · mobile push (critical channel) · Hebrew TTS with quiet hours · 12 dashboard views · actuators |
 | **Operations** | Studio Code Server · Samba · HACS (39 components) · an MCP server for AI-assisted maintenance |
@@ -120,8 +143,8 @@ flowchart LR
 
 | Parameter | Value |
 |---|---|
-| Platform | Home Assistant 2026.9 on Home Assistant OS |
-| Scale | 669 entities · 80+ automations · 5 scripts · 54 integrations · 39 HACS components · 11 add-ons · 12 dashboard views |
+| Platform | Home Assistant 2026.11 on Home Assistant OS |
+| Scale | 762 entities · 91 automations · 7 scripts · 59 integrations · 38 HACS components · 11 add-ons · 12 dashboard views |
 | Add-ons (named) | Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, MCP server |
 | Device transport | Zigbee → Zigbee2MQTT → MQTT (Mosquitto); video via go2rtc / WebRTC; Matter |
 | Door AI trigger | Person sensor on ≥ 2 s, max one run per 2 min, or bell press |
@@ -149,6 +172,14 @@ flowchart LR
 | 05 | **Ask, don't act, when you might be wrong** | Shutters close automatically only in emergencies. Sun, heat and rain produce a question and a button. | Comfort actions need a tap. |
 | 06 | **One notification script, one change point** | `audience` / `critical` / `keyboard` / `channels` fields. Swapping a phone means editing one file, not 60 automations. | Every automation depends on one script. |
 | 07 | **Assume sensors get stuck and radios drop** | Three independent off-paths for the fan; Zigbee restart → verify → escalate; backups audited by a separate automation. | More automations per feature. |
+
+## What's new · 12.2026
+
+- **Dashboard "Option 1 V4".** Twelve phone-first views: home, a view per room, systems, a floor plan with live state, electricity and cost per device. Glass cards over room backgrounds, with live 3D-style icons that follow each device's state.
+- **A live 3D model of the apartment.** A custom card built on three.js: lights glow where they are on, shutters show their position, the door shows locked or open. Drag to rotate, zoom to a point, tap a room to focus on it.
+- **Shutters in one panel.** Position, open, stop and close for every shutter, plus the groups "close all" and "open all".
+- **The electricity tab.** Smart-meter consumption, a forecast for the next bill, the current tariff, and an estimated cost for each device by its run time.
+- **The numbers today:** 762 entities · 91 automations · 59 integrations · 38 HACS components · 11 add-ons.
 
 ## What's new (Oct 2026)
 
@@ -241,7 +272,7 @@ Twelve views, built by hand with **mushroom cards, card-mod and layout-card**. T
 
 ## Tech and engineering
 
-- **Platform:** Home Assistant 2026.9 on Home Assistant OS, with 11 add-ons (Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, MCP server…).
+- **Platform:** Home Assistant 2026.11 on Home Assistant OS, with 11 add-ons (Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, MCP server…).
 - **Automation style:** modern `triggers:` / `actions:` syntax, trigger IDs + `choose` routers, `variables` blocks to keep templates readable, `namespace()` loops for inventories, and an explicit `mode` / `max_exceeded` per automation.
 - **AI:** LLM Vision (HACS) with Google Gemini, using structured JSON output with enum constraints, stream (multi-frame) and single-image analysis, and a timeline calendar.
 - **UI:** mushroom, card-mod (with a `style: >` fold scalar so Jinja is evaluated), layout-card grid, vertical-stack-in-card, apexcharts, mini-graph, navbar-card for a one-thumb bottom nav, and picture-elements floorplan.
@@ -273,7 +304,7 @@ Twelve views, built by hand with **mushroom cards, card-mod and layout-card**. T
 
 | Published | Not published |
 |---|---|
-| Architecture, automation logic, prompt design, dashboard style, sanitised YAML with placeholder entity IDs and `!secret` references | Real camera frames, the floor plan, address or location, names of the people living here, device serials, account / meter numbers, network addresses, chat IDs, tokens |
+| Architecture, automation logic, prompt design, dashboard style, sanitised YAML with placeholder entity IDs and `!secret` references | Real camera frames, the floor-plan file and its dimensions (only a render of the 3D model is shown), address or location, names of the people living here, device serials, account / meter numbers, network addresses, chat IDs, tokens |
 
 The examples are reference material, not a drop-in package. Prompts are translated from the Hebrew originals; spoken (TTS) strings stay in Hebrew because that is what the house actually says.
 
