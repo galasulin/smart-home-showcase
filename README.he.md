@@ -8,7 +8,7 @@
 
 🇬🇧 [English](README.md) · 🇮🇱 עברית
 
-![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.9-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)
+![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.11-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Vision_AI-Google_Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![Zigbee](https://img.shields.io/badge/Zigbee2MQTT-local_mesh-FFC135?style=for-the-badge&logo=zigbee&logoColor=black)
 ![Telegram](https://img.shields.io/badge/Telegram-command_center-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
@@ -27,7 +27,7 @@
 
 <div dir="rtl" align="right">
 
-> **ריפו תצוגה.** הריפו מתעד איך הבית עובד ולמה הוא בנוי כך. שום דבר כאן לא מחובר לבית האמיתי. לא פורסמו תמונות ממצלמות, תוכנית דירה, מיקום, שמות, מספרים סידוריים, מספרי חשבון או מזהי צ'אט. הדמו החי הוא שחזור נאמן שרץ על נתוני דמו: אפשר ללחוץ על הדשבורד, להפעיל הדמיה של התראת טילים ולהריץ את ה-AI של מצלמת הכניסה על שבעה תרחישים במסדרון.
+> **ריפו תצוגה.** הריפו מתעד איך הבית עובד ולמה הוא בנוי כך. שום דבר כאן לא מחובר לבית האמיתי. לא פורסמו תמונות ממצלמות, קובץ תוכנית הדירה או המידות שלה, מיקום, שמות, מספרים סידוריים, מספרי חשבון או מזהי צ'אט. הדמו החי הוא שחזור נאמן שרץ על נתוני דמו: אפשר ללחוץ על הדשבורד, להפעיל הדמיה של התראת טילים ולהריץ את ה-AI של מצלמת הכניסה על שבעה תרחישים במסדרון.
 
 ## במבט מהיר
 
@@ -35,12 +35,12 @@
 |---|---|
 | **סוג** | מערכת בית חכם (Home Assistant OS) ואתר תצוגה אינטראקטיבי |
 | **סטטוס** | רץ 24/7 בדירה אמיתית |
-| **סטאק** | Home Assistant 2026.9 · Zigbee2MQTT · Mosquitto · Frigate · go2rtc · LLM Vision + Gemini · Telegram |
+| **סטאק** | Home Assistant 2026.11 · Zigbee2MQTT · Mosquitto · Frigate · go2rtc · LLM Vision + Gemini · Telegram |
 | **התפקיד שלי** | תכנון, חומרה, אוטומציות, דשבורדים, פרומפטים ל-AI, ואתר התצוגה הזה |
 | **דמו חי** | [galasulin.github.io/smart-home-showcase](https://galasulin.github.io/smart-home-showcase/) |
 | **שפות** | עברית (ממשק, הקראה, התראות) · אנגלית (תיעוד ודוגמאות) |
 
-| 669 | 80+ | 54 | 39 | 11 | 12 |
+| 762 | 91 | 59 | 38 | 11 | 12 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | **ישויות** | **אוטומציות** | **אינטגרציות** | **רכיבי HACS** | **תוספים** | **מסכי דשבורד** |
 
@@ -65,6 +65,29 @@
 </table>
 
 <sub>צילומי מסך אמיתיים מהמערכת הרצה, כרטיס אחרי כרטיס. לפני הצילום הוחלפו בדף שמות אנשים, כתובות IP וסכומי חשבון, ותוכנית הדירה האמיתית הוחלפה באיור. מסך ההתראה הוא שחזור, כי אי אפשר לביים התראה אמיתית. תמונות הרקע: תמונת הדמו של <a href="https://github.com/willsanderson/Hemma">Hemma</a> (רישיון MIT) ואיור מקורי.</sub>
+
+### דשבורד V4 (דצמבר 2026)
+
+<table>
+<tr>
+<td width="20%" valign="top"><a href="assets/v4/v4-01-home.webp"><img src="assets/v4/v4-01-home.webp" width="100%"></a><br><sub><b>בית</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-02-home-plan.webp"><img src="assets/v4/v4-02-home-plan.webp" width="100%"></a><br><sub><b>החדרים במבט</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-03-lock-climate.webp"><img src="assets/v4/v4-03-lock-climate.webp" width="100%"></a><br><sub><b>מנעול ומזגן</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-04-shutters.webp"><img src="assets/v4/v4-04-shutters.webp" width="100%"></a><br><sub><b>תריסים</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-05-room-parents.webp"><img src="assets/v4/v4-05-room-parents.webp" width="100%"></a><br><sub><b>חדר הורים</b></sub></td>
+</tr>
+<tr>
+<td width="20%" valign="top"><a href="assets/v4/v4-06-room-kids.webp"><img src="assets/v4/v4-06-room-kids.webp" width="100%"></a><br><sub><b>חדר ילדים</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-07-room-salon.webp"><img src="assets/v4/v4-07-room-salon.webp" width="100%"></a><br><sub><b>סלון</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-08-electricity.webp"><img src="assets/v4/v4-08-electricity.webp" width="100%"></a><br><sub><b>חשמל</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-09-power-by-device.webp"><img src="assets/v4/v4-09-power-by-device.webp" width="100%"></a><br><sub><b>עלות לפי מכשיר</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-10-floorplan.webp"><img src="assets/v4/v4-10-floorplan.webp" width="100%"></a><br><sub><b>תוכנית עם מצב חי</b></sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="assets/v4/model-3d.gif" alt="מודל תלת-ממד חי של הדירה" width="560"></p>
+
+<sub>צילומי מסך בגודל טלפון מהדשבורד הרץ. לפני הצילום שמות הילדים הוחלפו ב"חדר ילדים", כתובת ה-IP ושמות האתרים הוחלפו, כרטיסי המצלמות הוסתרו, וכל מספר במסכי החשמל הוחלף במספר דמו. מודל התלת-ממד הוא רינדור של הכרטיס עם מצבי דמו; קובץ התוכנית, ה-PDF והמידות לא מתפרסמים.</sub>
 
 ## מה זה
 
@@ -98,10 +121,10 @@
 |---|---|
 | **מכשירים** | רשת Zigbee (רדארים mmWave ו-PIR, טמפרטורה ולחות, 6 מנועי תריסים, מפסקים), פעמון ומצלמות פנים, מנעול חכם, מזגן, 2 שואבים רובוטיים, טלוויזיות, משדר IR/RF, אינטרקום, Matter |
 | **תעבורה מקומית** | Zigbee2MQTT ← Mosquitto MQTT · ‏go2rtc / WebRTC לווידאו בהשהיה נמוכה · **Frigate NVR** לזיהוי אובייקטים ברשת הביתית |
-| **ליבה** | 80+ אוטומציות (`mode` / `max_exceeded` נבחרים לכל משימה) · 5 סקריפטים · מונים, טיימרים, חיישני `statistics` של 30 יום, קבוצות · גיבויים אוטומטיים |
+| **ליבה** | 91 אוטומציות (`mode` / `max_exceeded` נבחרים לכל משימה) · 7 סקריפטים · מונים, טיימרים, חיישני `statistics` של 30 יום, קבוצות · גיבויים אוטומטיים |
 | **AI** | ‏LLM Vision ← Google Gemini: ‏`stream_analyzer` (דלת), `image_analyzer` (טלגרם), ציר זמן וסיכומים |
 | **פלט** | בוט טלגרם · push לנייד (ערוץ קריטי) · הקראה בעברית עם שעות שקט · 12 מסכי דשבורד · מפעילים |
-| **תחזוקה** | ‏Studio Code Server · ‏Samba · ‏HACS (39 רכיבים) · שרת MCP לתחזוקה בעזרת AI |
+| **תחזוקה** | ‏Studio Code Server · ‏Samba · ‏HACS (38 רכיבים) · שרת MCP לתחזוקה בעזרת AI |
 
 ### זרימה
 
@@ -126,8 +149,8 @@ flowchart LR
 
 | פרמטר | ערך |
 |---|---|
-| פלטפורמה | Home Assistant 2026.9 על Home Assistant OS |
-| היקף | 669 ישויות · 80+ אוטומציות · 5 סקריפטים · 54 אינטגרציות · 39 רכיבי HACS · 11 תוספים · 12 מסכי דשבורד |
+| פלטפורמה | Home Assistant 2026.11 על Home Assistant OS |
+| היקף | 762 ישויות · 91 אוטומציות · 7 סקריפטים · 59 אינטגרציות · 38 רכיבי HACS · 11 תוספים · 12 מסכי דשבורד |
 | תוספים עיקריים | Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, שרת MCP |
 | תעבורת מכשירים | Zigbee ← Zigbee2MQTT ← MQTT ‏(Mosquitto); וידאו דרך go2rtc / WebRTC; ‏Matter |
 | טריגר ה-AI בדלת | חיישן person דולק לפחות 2 שניות, לכל היותר הרצה אחת ב-2 דקות, או לחיצה על הפעמון |
@@ -155,6 +178,14 @@ flowchart LR
 | 05 | **לשאול, לא לפעול, כשאפשר לטעות** | תריסים נסגרים לבד רק בחירום. שמש, חום וגשם מייצרים שאלה וכפתור. | פעולות נוחות דורשות לחיצה. |
 | 06 | **סקריפט התראות אחד, נקודת שינוי אחת** | שדות `audience` / `critical` / `keyboard` / `channels`. החלפת טלפון היא עריכה של קובץ אחד, לא של 60 אוטומציות. | כל האוטומציות תלויות בסקריפט אחד. |
 | 07 | **להניח שחיישנים ייתקעו ושקשר הרדיו ייפול** | שלושה מסלולי כיבוי לוונטה; ל-Zigbee יש restart ← בדיקה ← הסלמה; הגיבויים נבדקים על ידי אוטומציה נפרדת. | יותר אוטומציות לכל פיצ'ר. |
+
+## מה חדש · 12.2026
+
+- **דשבורד "אופציה 1 V4".** שנים-עשר מסכים שנבנו קודם לטלפון: בית, מסך לכל חדר, מערכות, תוכנית עם מצב חי, חשמל ועלות לפי מכשיר. כרטיסי זכוכית על רקע של כל חדר, ואייקוני תלת-ממד חיים שמשתנים לפי מצב המכשיר.
+- **מודל תלת-ממד חי של הדירה.** כרטיס מותאם שנבנה על three.js: האורות נדלקים במקום שבו הם דולקים, התריסים מראים את המיקום שלהם, והדלת מראה אם היא נעולה. גוררים לסיבוב, עושים זום לנקודה, ומקישים על חדר כדי להתמקד בו.
+- **תריסים בפאנל אחד.** מיקום, פתיחה, עצירה וסגירה לכל תריס, וגם "סגור הכל" ו"פתח הכל".
+- **לשונית החשמל.** צריכה מהמונה החכם, תחזית לחשבון הבא, התעריף הנוכחי, והערכת עלות לכל מכשיר לפי זמן הפעולה שלו.
+- **המספרים היום:** 762 ישויות · 91 אוטומציות · 59 אינטגרציות · 38 רכיבי HACS · 11 תוספים.
 
 ## מה חדש (אוקטובר 2026)
 
@@ -250,7 +281,7 @@ YAML מנוקה לשעות השקט ולבדיקת היציאה המוכרת: [`
 
 ## טכנולוגיה והנדסה
 
-- **פלטפורמה:** ‏Home Assistant 2026.9 על Home Assistant OS, עם 11 תוספים (Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, שרת MCP ועוד).
+- **פלטפורמה:** ‏Home Assistant 2026.11 על Home Assistant OS, עם 11 תוספים (Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, שרת MCP ועוד).
 - **סגנון אוטומציות:** תחביר `triggers:` / `actions:` מודרני, מזהי טריגר ונתבי `choose`, בלוקי `variables` לתבניות קריאות, לולאות `namespace()` לאיסוף מצב, ו-`mode` / `max_exceeded` מפורש לכל אוטומציה.
 - **AI:** ‏LLM Vision ‏(HACS) עם Google Gemini: פלט JSON מובנה עם ערכים סגורים, ניתוח רב-פריימי ותמונה בודדת, ויומן ציר זמן.
 - **ממשק:** ‏mushroom, ‏card-mod (עם `style: >` כדי ש-Jinja ייושם), ‏layout-card, ‏vertical-stack-in-card, ‏apexcharts, ‏mini-graph, ‏navbar-card לניווט תחתון ביד אחת, ותוכנית בית ב-picture-elements.
@@ -286,7 +317,7 @@ YAML מנוקה לשעות השקט ולבדיקת היציאה המוכרת: [`
 
 | מה פורסם | מה לא פורסם |
 |---|---|
-| ארכיטקטורה, לוגיקת האוטומציות, תכנון הפרומפט, סגנון הדשבורד, YAML מנוקה עם מזהים גנריים והפניות `!secret` | תמונות אמיתיות ממצלמות, תוכנית הדירה, כתובת או מיקום, שמות הדיירים, מספרים סידוריים, מספרי חשבון ומונה, כתובות רשת, מזהי צ'אט, טוקנים |
+| ארכיטקטורה, לוגיקת האוטומציות, תכנון הפרומפט, סגנון הדשבורד, YAML מנוקה עם מזהים גנריים והפניות `!secret` | תמונות אמיתיות ממצלמות, קובץ תוכנית הדירה והמידות שלה (מוצג רק רינדור של מודל התלת-ממד), כתובת או מיקום, שמות הדיירים, מספרים סידוריים, מספרי חשבון ומונה, כתובות רשת, מזהי צ'אט, טוקנים |
 
 הדוגמאות הן חומר עזר, לא חבילה להתקנה. הפרומפטים תורגמו מהמקור העברי; משפטי ההקראה (TTS) נשארו בעברית, כי זה מה שהבית באמת אומר.
 
