@@ -8,7 +8,7 @@
 
 🇬🇧 English · 🇮🇱 [עברית](README.he.md)
 
-![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.11-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)
+![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.12-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Vision_AI-Google_Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![Zigbee](https://img.shields.io/badge/Zigbee2MQTT-local_mesh-FFC135?style=for-the-badge&logo=zigbee&logoColor=black)
 ![Telegram](https://img.shields.io/badge/Telegram-command_center-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
@@ -33,12 +33,12 @@
 |---|---|
 | **Type** | Smart-home system (Home Assistant OS) + interactive showcase site |
 | **Status** | Running 24/7 in a real apartment |
-| **Stack** | Home Assistant 2026.11 · Zigbee2MQTT · Mosquitto · Frigate · go2rtc · LLM Vision + Gemini · Telegram |
+| **Stack** | Home Assistant 2026.12 · Zigbee2MQTT · Mosquitto · Frigate · go2rtc · LLM Vision + Gemini · Telegram |
 | **My role** | Design, hardware, automations, dashboards, AI prompts, this showcase |
 | **Live demo** | [galasulin.github.io/smart-home-showcase](https://galasulin.github.io/smart-home-showcase/) |
 | **Languages** | Hebrew (UI, voice, notifications) · English (docs, examples) |
 
-| 762 | 91 | 59 | 38 | 11 | 12 |
+| 765 | 91 | 59 | 38 | 11 | 12 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | **entities** | **automations** | **integrations** | **HACS components** | **add-ons** | **dashboard views** |
 
@@ -113,7 +113,7 @@ The rule is **local where it matters**: Zigbee never touches a vendor cloud, and
 
 ![Architecture](docs/showcase/architecture.png)
 
-Devices sit at the bottom: a local Zigbee mesh, cameras, and a handful of Wi-Fi and cloud appliances, plus live feeds such as Home Front Command alerts and the national utility's smart meter. Zigbee traffic flows through Zigbee2MQTT into Mosquitto, and video flows through go2rtc and Frigate, so both stay on the LAN. The Home Assistant core runs 80+ automations, 5 scripts and the state helpers (counters, timers, 30-day `statistics` sensors). Only the door and Telegram vision calls leave the house: LLM Vision sends a few frames to Gemini and gets back a JSON object. Every alert goes out through one notification script to Telegram, mobile push, Hebrew TTS and the dashboards.
+Devices sit at the bottom: a local Zigbee mesh, cameras, and a handful of Wi-Fi and cloud appliances, plus live feeds such as Home Front Command alerts and the national utility's smart meter. Zigbee traffic flows through Zigbee2MQTT into Mosquitto, and video flows through go2rtc and Frigate, so both stay on the LAN. The Home Assistant core runs 91 automations, 7 scripts and the state helpers (counters, timers, 30-day `statistics` sensors). Only the door and Telegram vision calls leave the house: LLM Vision sends a few frames to Gemini and gets back a JSON object. Every alert goes out through one notification script to Telegram, mobile push, Hebrew TTS and the dashboards.
 
 | Layer | What runs there |
 |---|---|
@@ -143,8 +143,8 @@ flowchart LR
 
 | Parameter | Value |
 |---|---|
-| Platform | Home Assistant 2026.11 on Home Assistant OS |
-| Scale | 762 entities · 91 automations · 7 scripts · 59 integrations · 38 HACS components · 11 add-ons · 12 dashboard views |
+| Platform | Home Assistant 2026.12 on Home Assistant OS |
+| Scale | 765 entities · 91 automations · 7 scripts · 59 integrations · 38 HACS components · 11 add-ons · 12 dashboard views |
 | Add-ons (named) | Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, MCP server |
 | Device transport | Zigbee → Zigbee2MQTT → MQTT (Mosquitto); video via go2rtc / WebRTC; Matter |
 | Door AI trigger | Person sensor on ≥ 2 s, max one run per 2 min, or bell press |
@@ -179,7 +179,8 @@ flowchart LR
 - **A live 3D model of the apartment.** A custom card built on three.js: lights glow where they are on, shutters show their position, the door shows locked or open. Drag to rotate, zoom to a point, tap a room to focus on it.
 - **Shutters in one panel.** Position, open, stop and close for every shutter, plus the groups "close all" and "open all".
 - **The electricity tab.** Smart-meter consumption, a forecast for the next bill, the current tariff, and an estimated cost for each device by its run time.
-- **The numbers today:** 762 entities · 91 automations · 59 integrations · 38 HACS components · 11 add-ons.
+- **The numbers today:** 765 entities · 91 automations · 59 integrations · 38 HACS components · 11 add-ons.
+- **Updated to Home Assistant 2026.12** (recounted 08.12: three more entities since 03.12; automations, integrations, add-ons and views unchanged).
 
 ## What's new (Oct 2026)
 
@@ -272,7 +273,7 @@ Twelve views, built by hand with **mushroom cards, card-mod and layout-card**. T
 
 ## Tech and engineering
 
-- **Platform:** Home Assistant 2026.11 on Home Assistant OS, with 11 add-ons (Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, MCP server…).
+- **Platform:** Home Assistant 2026.12 on Home Assistant OS, with 11 add-ons (Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, MCP server…).
 - **Automation style:** modern `triggers:` / `actions:` syntax, trigger IDs + `choose` routers, `variables` blocks to keep templates readable, `namespace()` loops for inventories, and an explicit `mode` / `max_exceeded` per automation.
 - **AI:** LLM Vision (HACS) with Google Gemini, using structured JSON output with enum constraints, stream (multi-frame) and single-image analysis, and a timeline calendar.
 - **UI:** mushroom, card-mod (with a `style: >` fold scalar so Jinja is evaluated), layout-card grid, vertical-stack-in-card, apexcharts, mini-graph, navbar-card for a one-thumb bottom nav, and picture-elements floorplan.
