@@ -8,7 +8,7 @@
 
 🇬🇧 [English](README.md) · 🇮🇱 עברית
 
-![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.11-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)
+![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.12-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Vision_AI-Google_Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![Zigbee](https://img.shields.io/badge/Zigbee2MQTT-local_mesh-FFC135?style=for-the-badge&logo=zigbee&logoColor=black)
 ![Telegram](https://img.shields.io/badge/Telegram-command_center-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
@@ -35,12 +35,12 @@
 |---|---|
 | **סוג** | מערכת בית חכם (Home Assistant OS) ואתר תצוגה אינטראקטיבי |
 | **סטטוס** | רץ 24/7 בדירה אמיתית |
-| **סטאק** | Home Assistant 2026.11 · Zigbee2MQTT · Mosquitto · Frigate · go2rtc · LLM Vision + Gemini · Telegram |
+| **סטאק** | Home Assistant 2026.12 · Zigbee2MQTT · Mosquitto · Frigate · go2rtc · LLM Vision + Gemini · Telegram |
 | **התפקיד שלי** | תכנון, חומרה, אוטומציות, דשבורדים, פרומפטים ל-AI, ואתר התצוגה הזה |
 | **דמו חי** | [galasulin.github.io/smart-home-showcase](https://galasulin.github.io/smart-home-showcase/) |
 | **שפות** | עברית (ממשק, הקראה, התראות) · אנגלית (תיעוד ודוגמאות) |
 
-| 762 | 91 | 59 | 38 | 11 | 12 |
+| 765 | 91 | 59 | 38 | 11 | 12 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | **ישויות** | **אוטומציות** | **אינטגרציות** | **רכיבי HACS** | **תוספים** | **מסכי דשבורד** |
 
@@ -115,7 +115,7 @@
 
 ![Architecture](docs/showcase/architecture.png)
 
-בשכבה התחתונה נמצאים המכשירים: רשת Zigbee מקומית, מצלמות, כמה מכשירי Wi-Fi וענן, ומקורות נתונים חיים כמו התראות פיקוד העורף והמונה החכם של חברת החשמל. תעבורת ה-Zigbee עוברת דרך Zigbee2MQTT אל Mosquitto, והווידאו עובר דרך go2rtc ו-Frigate, כך ששניהם נשארים ברשת הביתית. ליבת Home Assistant מריצה 80+ אוטומציות, 5 סקריפטים ורכיבי מצב (מונים, טיימרים, חיישני `statistics` של 30 יום). רק קריאות הראייה של הדלת ושל טלגרם יוצאות מהבית: LLM Vision שולח כמה פריימים ל-Gemini ומקבל בחזרה אובייקט JSON. כל התראה יוצאת דרך סקריפט התראות אחד אל טלגרם, push לנייד, הקראה בעברית והדשבורדים.
+בשכבה התחתונה נמצאים המכשירים: רשת Zigbee מקומית, מצלמות, כמה מכשירי Wi-Fi וענן, ומקורות נתונים חיים כמו התראות פיקוד העורף והמונה החכם של חברת החשמל. תעבורת ה-Zigbee עוברת דרך Zigbee2MQTT אל Mosquitto, והווידאו עובר דרך go2rtc ו-Frigate, כך ששניהם נשארים ברשת הביתית. ליבת Home Assistant מריצה 91 אוטומציות, 7 סקריפטים ורכיבי מצב (מונים, טיימרים, חיישני `statistics` של 30 יום). רק קריאות הראייה של הדלת ושל טלגרם יוצאות מהבית: LLM Vision שולח כמה פריימים ל-Gemini ומקבל בחזרה אובייקט JSON. כל התראה יוצאת דרך סקריפט התראות אחד אל טלגרם, push לנייד, הקראה בעברית והדשבורדים.
 
 | שכבה | מה רץ בה |
 |---|---|
@@ -149,8 +149,8 @@ flowchart LR
 
 | פרמטר | ערך |
 |---|---|
-| פלטפורמה | Home Assistant 2026.11 על Home Assistant OS |
-| היקף | 762 ישויות · 91 אוטומציות · 7 סקריפטים · 59 אינטגרציות · 38 רכיבי HACS · 11 תוספים · 12 מסכי דשבורד |
+| פלטפורמה | Home Assistant 2026.12 על Home Assistant OS |
+| היקף | 765 ישויות · 91 אוטומציות · 7 סקריפטים · 59 אינטגרציות · 38 רכיבי HACS · 11 תוספים · 12 מסכי דשבורד |
 | תוספים עיקריים | Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, שרת MCP |
 | תעבורת מכשירים | Zigbee ← Zigbee2MQTT ← MQTT ‏(Mosquitto); וידאו דרך go2rtc / WebRTC; ‏Matter |
 | טריגר ה-AI בדלת | חיישן person דולק לפחות 2 שניות, לכל היותר הרצה אחת ב-2 דקות, או לחיצה על הפעמון |
@@ -185,7 +185,8 @@ flowchart LR
 - **מודל תלת-ממד חי של הדירה.** כרטיס מותאם שנבנה על three.js: האורות נדלקים במקום שבו הם דולקים, התריסים מראים את המיקום שלהם, והדלת מראה אם היא נעולה. גוררים לסיבוב, עושים זום לנקודה, ומקישים על חדר כדי להתמקד בו.
 - **תריסים בפאנל אחד.** מיקום, פתיחה, עצירה וסגירה לכל תריס, וגם "סגור הכל" ו"פתח הכל".
 - **לשונית החשמל.** צריכה מהמונה החכם, תחזית לחשבון הבא, התעריף הנוכחי, והערכת עלות לכל מכשיר לפי זמן הפעולה שלו.
-- **המספרים היום:** 762 ישויות · 91 אוטומציות · 59 אינטגרציות · 38 רכיבי HACS · 11 תוספים.
+- **המספרים היום:** 765 ישויות · 91 אוטומציות · 59 אינטגרציות · 38 רכיבי HACS · 11 תוספים.
+- **עודכן ל-Home Assistant 2026.12** (נספר מחדש ב-08.12: שלוש ישויות יותר מאשר ב-03.12; האוטומציות, האינטגרציות, התוספים והמסכים לא השתנו).
 
 ## מה חדש (אוקטובר 2026)
 
@@ -281,7 +282,7 @@ YAML מנוקה לשעות השקט ולבדיקת היציאה המוכרת: [`
 
 ## טכנולוגיה והנדסה
 
-- **פלטפורמה:** ‏Home Assistant 2026.11 על Home Assistant OS, עם 11 תוספים (Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, שרת MCP ועוד).
+- **פלטפורמה:** ‏Home Assistant 2026.12 על Home Assistant OS, עם 11 תוספים (Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, שרת MCP ועוד).
 - **סגנון אוטומציות:** תחביר `triggers:` / `actions:` מודרני, מזהי טריגר ונתבי `choose`, בלוקי `variables` לתבניות קריאות, לולאות `namespace()` לאיסוף מצב, ו-`mode` / `max_exceeded` מפורש לכל אוטומציה.
 - **AI:** ‏LLM Vision ‏(HACS) עם Google Gemini: פלט JSON מובנה עם ערכים סגורים, ניתוח רב-פריימי ותמונה בודדת, ויומן ציר זמן.
 - **ממשק:** ‏mushroom, ‏card-mod (עם `style: >` כדי ש-Jinja ייושם), ‏layout-card, ‏vertical-stack-in-card, ‏apexcharts, ‏mini-graph, ‏navbar-card לניווט תחתון ביד אחת, ותוכנית בית ב-picture-elements.
