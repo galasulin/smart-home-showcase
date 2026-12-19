@@ -11,7 +11,7 @@ material, not a drop-in package**:
 
 | File | What it shows |
 |---|---|
-| [`door-camera-ai.yaml`](door-camera-ai.yaml) | 4-frame stream analysis, JSON schema, lock-context veto, 4-way router, fallback, quiet-hours TTS |
+| [`door-camera-ai.yaml`](door-camera-ai.yaml) | 3 ordered snapshots, JSON schema, direction consistency check, lock-context veto, 4-way router, fallback, quiet-hours TTS |
 | [`notify-household-script.yaml`](notify-household-script.yaml) | The single notification script everything goes through |
 | [`home-front-alert.yaml`](home-front-alert.yaml) | Missile-alert choreography with `mode: restart` and a spoken countdown |
 | [`presence-fan.yaml`](presence-fan.yaml) | PIR + mmWave fan with three independent off-paths |

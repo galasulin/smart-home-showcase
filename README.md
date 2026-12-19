@@ -38,7 +38,7 @@
 | **Live demo** | [galasulin.github.io/smart-home-showcase](https://galasulin.github.io/smart-home-showcase/) |
 | **Languages** | Hebrew (UI, voice, notifications) · English (docs, examples) |
 
-| 765 | 91 | 59 | 38 | 11 | 12 |
+| 777 | 92 | 61 | 38 | 11 | 12 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | **entities** | **automations** | **integrations** | **HACS components** | **add-ons** | **dashboard views** |
 
@@ -99,7 +99,7 @@ The rule is **local where it matters**: Zigbee never touches a vendor cloud, and
 
 | Capability | How it works |
 |---|---|
-| **Front-door vision AI** | **4 frames over 4 seconds** go to Gemini with a written hallway map and an enum-constrained JSON schema. Direction comes from **size change across frames**. Lock activity vetoes false alarms. A four-way router decides who gets what. |
+| **Front-door vision AI** | **3 snapshots, about a second apart,** go to Gemini in order, with a written hallway map and an enum-constrained JSON schema. Direction comes from **which way the person faces and how their size changes across the frames**, with a hint from the smart lock. A second provider steps in when the first one fails. A four-way router decides who gets what. |
 | **Missile-alert choreography** | Lights the shelter path, closes all six shutters, turns the AC off, sends **critical pushes that bypass silent mode** and runs a **spoken Hebrew countdown**. `mode: restart`, so a second alert restarts the routine cleanly. |
 | **Telegram command center** | `/salon`, `/entrance` or free text grabs a live frame and returns a one-line AI answer. Inline buttons turn off lights, close shutters or stop the AC. Locked to a **two-user allow-list**. |
 | **Leaving-home summary** | Three minutes after a phone leaves the zone, one message lists every light still on, every open shutter with its %, and the AC, lock and water heater, each with **a one-tap fix button**. |
@@ -113,24 +113,27 @@ The rule is **local where it matters**: Zigbee never touches a vendor cloud, and
 
 ![Architecture](docs/showcase/architecture.png)
 
-Devices sit at the bottom: a local Zigbee mesh, cameras, and a handful of Wi-Fi and cloud appliances, plus live feeds such as Home Front Command alerts and the national utility's smart meter. Zigbee traffic flows through Zigbee2MQTT into Mosquitto, and video flows through go2rtc and Frigate, so both stay on the LAN. The Home Assistant core runs 91 automations, 7 scripts and the state helpers (counters, timers, 30-day `statistics` sensors). Only the door and Telegram vision calls leave the house: LLM Vision sends a few frames to Gemini and gets back a JSON object. Every alert goes out through one notification script to Telegram, mobile push, Hebrew TTS and the dashboards.
+Devices sit at the bottom: a local Zigbee mesh, cameras, and a handful of Wi-Fi and cloud appliances, plus live feeds such as Home Front Command alerts and the national utility's smart meter. Zigbee traffic flows through Zigbee2MQTT into Mosquitto, and video flows through go2rtc and Frigate, so both stay on the LAN. The Home Assistant core runs 92 automations, 11 scripts and the state helpers (counters, timers, 30-day `statistics` sensors). Only the camera vision calls leave the house: LLM Vision sends a few still frames to Gemini, or to a backup provider when Gemini fails, and gets back a JSON object. Every alert goes out through one notification script to Telegram, mobile push, Hebrew TTS and the dashboards.
 
 | Layer | What runs there |
 |---|---|
 | **Devices** | Zigbee mesh (mmWave + PIR radars, temperature/humidity, 6 shutter motors, wall switches), doorbell + indoor cameras, smart lock, AC, 2 robot vacuums, TVs, IR/RF hub, intercom, Matter |
 | **Local transport** | Zigbee2MQTT → Mosquitto MQTT · go2rtc / WebRTC for low-latency video · **Frigate NVR** for on-LAN object detection |
-| **Core** | 91 automations (`mode` / `max_exceeded` chosen per job) · 7 scripts · counters, timers, 30-day `statistics` sensors, groups · automatic backups |
-| **AI** | LLM Vision → Google Gemini: `stream_analyzer` (door), `image_analyzer` (Telegram looks), timeline + digests |
+| **Core** | 92 automations (`mode` / `max_exceeded` chosen per job) · 11 scripts · counters, timers, 30-day `statistics` sensors, groups · automatic backups |
+| **AI** | LLM Vision → Google Gemini, with a second provider as backup: `image_analyzer` for the door (3 ordered snapshots), the indoor alert, the nursery night check and the Telegram looks · timeline + digests |
 | **Outputs** | Telegram bot · mobile push (critical channel) · Hebrew TTS with quiet hours · 12 dashboard views · actuators |
-| **Operations** | Studio Code Server · Samba · HACS (39 components) · an MCP server for AI-assisted maintenance |
+| **Operations** | Studio Code Server · Samba · HACS (38 components) · an MCP server for AI-assisted maintenance |
 
 ### Flow
 
 ```mermaid
 flowchart LR
-    A[Doorbell person sensor ≥ 2 s<br/>or bell press] --> B[llmvision.stream_analyzer<br/>4 frames / 4 s · Gemini]
-    B -->|JSON: location · subject · alert| C{Lock changed<br/>in last 150 s?}
-    B -.->|error / timeout| F[Fallback:<br/>photo + 'take a look']
+    A[Doorbell person sensor ≥ 1 s<br/>or bell press] --> B[3 snapshots, ~1 s apart<br/>llmvision.image_analyzer · Gemini]
+    B -->|JSON: facing · size · location · alert| H[Direction check<br/>+ Hebrew check]
+    B -.->|error / quota| G[Backup provider]
+    G --> H
+    G -.->|also failed| F[Fallback:<br/>photo + 'take a look']
+    H --> C{Lock changed<br/>in last 150 s?}
     C -->|yes| N[Normal note]
     C -->|no| R{4-way router}
     R --> U[Urgent: high-priority push<br/>+ photo + Telegram]
@@ -144,12 +147,12 @@ flowchart LR
 | Parameter | Value |
 |---|---|
 | Platform | Home Assistant 2026.12 on Home Assistant OS |
-| Scale | 765 entities · 91 automations · 7 scripts · 59 integrations · 38 HACS components · 11 add-ons · 12 dashboard views |
+| Scale | 777 entities · 92 automations · 11 scripts · 61 integrations · 38 HACS components · 11 add-ons · 12 dashboard views |
 | Add-ons (named) | Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, MCP server |
 | Device transport | Zigbee → Zigbee2MQTT → MQTT (Mosquitto); video via go2rtc / WebRTC; Matter |
-| Door AI trigger | Person sensor on ≥ 2 s, max one run per 2 min, or bell press |
-| Door AI request | `llmvision.stream_analyzer`, 4 frames over 4 s, `temperature 0.2`, `continue_on_error` |
-| Door AI output schema | `location` (9 enum values) · `subject` (8) · `alert` (3: `high` / `normal` / `ignore`) + Hebrew `title` / `description` |
+| Door AI trigger | Person sensor on ≥ 1 s, max one run per 2 min, or bell press |
+| Door AI request | `llmvision.image_analyzer`, 3 ordered snapshots about 1 s apart, `temperature 0.1`, `continue_on_error` · backup provider, then one more try with the primary model |
+| Door AI output schema | `facing` (4 enum values) · `size_trend` (4) · `location` (9) · `subject` (8) · `alert` (3: `high` / `normal` / `ignore`) + Hebrew `title` / `description` |
 | False-alarm veto window | Lock state change within 150 s |
 | Alert response | Critical push · shutter group to 0 % · AC off · spoken countdown 30 → 5 s · `mode: restart` |
 | Presence fan | 60 s continuous mmWave presence to start · 3 independent off-paths |
@@ -158,14 +161,14 @@ flowchart LR
 | Quiet hours (voice) | 23:00–08:00 |
 | Telegram access | Allow-list of 2 user IDs, checked by every command automation |
 | Digests | AI daily 20:00 · weekly Friday · stats report Sunday |
-| Sanitised examples | 9 YAML files, 532 lines, `triggers:` / `actions:` syntax (HA 2024.10+), placeholders + `!secret` |
+| Sanitised examples | 9 YAML files, 553 lines, `triggers:` / `actions:` syntax (HA 2024.10+), placeholders + `!secret` |
 | Live showcase | Single `index.html` (~105 KB), inline JS/CSS, self-hosted Heebo + JetBrains Mono (OFL), no CDN, GitHub Pages |
 
 ## Engineering decisions
 
 | # | Decision | Why | Trade-off |
 |:-:|---|---|---|
-| 01 | **Direction from change over time, not from one frame** | A single snapshot can't tell arriving from leaving. Four frames and explicit size-change rules can. | More tokens and ~4 s of latency per event. |
+| 01 | **Direction from change over time, not from one frame** | A single snapshot can't tell arriving from leaving. Three ordered frames, the way the person faces and explicit size-change rules can. | More tokens and about 2 s of latency per event. |
 | 02 | **The model returns a schema, not prose** | Closed enums + low temperature make routing deterministic. The Hebrew free text is for humans only. | Anything outside the enums becomes `unknown`. |
 | 03 | **Let other sensors veto a false alarm** | "The lock moved in the last 150 s" turned a nightly false "stranger at the door" into a normal note. | A stranger arriving right after a resident leaves is downgraded. |
 | 04 | **Every AI path has a dumb fallback** | `continue_on_error` + a photo-only branch: if the cloud is down you still get the picture. | Extra branches to maintain and test. |
@@ -179,8 +182,11 @@ flowchart LR
 - **A live 3D model of the apartment.** A custom card built on three.js: lights glow where they are on, shutters show their position, the door shows locked or open. Drag to rotate, zoom to a point, tap a room to focus on it.
 - **Shutters in one panel.** Position, open, stop and close for every shutter, plus the groups "close all" and "open all".
 - **The electricity tab.** Smart-meter consumption, a forecast for the next bill, the current tariff, and an estimated cost for each device by its run time.
-- **The numbers today:** 765 entities · 91 automations · 59 integrations · 38 HACS components · 11 add-ons.
-- **Updated to Home Assistant 2026.12** (recounted 08.12: three more entities since 03.12; automations, integrations, add-ons and views unchanged).
+- **Arriving or leaving, from three frames.** The door camera takes three snapshots in order, about a second apart, at the moment of detection. The model first fills in which way the person faces and whether they grow or shrink, and only then the location. The automation then checks that the two agree: someone facing the camera can't be "leaving". If the smart lock opened seconds before, that goes into the prompt as a hint.
+- **A backup model for every camera description.** When the primary model fails or runs out of quota, a second provider gets the image. A description that did not come back in Hebrew is not sent: the door camera builds a Hebrew sentence from the structured fields, and the other cameras ask the backup model.
+- **Nursery night check, exceptions only.** Every 15 minutes at night the working nursery cameras are checked, and a Telegram message goes out only when something needs attention. A quiet night sends nothing.
+- **A TV remote on the dashboard.** Arrows, OK, back and the other remote keys for the living-room TV, inside the room view.
+- **The numbers today (recounted 19.12):** 777 entities · 92 automations · 11 scripts · 61 integrations · 38 HACS components · 11 add-ons, on Home Assistant 2026.12.
 
 ## What's new (Oct 2026)
 
@@ -195,14 +201,14 @@ Sanitised YAML for the quiet hours and the known-exit check: [`examples/quiet-ho
 
 ## Deep dive: a doorbell camera that knows which way you're walking
 
-**The problem.** From a single snapshot, "someone is walking toward the door" and "someone is walking away" look almost the same. The first version of this automation described one frame and got it wrong often enough to be useless.
+**The problem.** From a single snapshot, "someone is walking toward the door" and "someone is walking away" look almost the same. The first version of this automation described one frame and got it wrong often enough to be useless. The second sent a four-second clip. The current one sends three ordered snapshots and checks the model's answer against itself.
 
 **The fix: judge motion, not a picture.**
 
-1. **Trigger:** the doorbell's *person* sensor stays on for ≥ 2 s (rate-limited to one run per 2 min), or the doorbell is pressed.
-2. **`llmvision.stream_analyzer`** sends **4 frames across 4 seconds** to Gemini, at `temperature 0.2`.
-3. The prompt contains a **written map of the hallway**: which side is the stairwell, the elevators, the neighbours' doors, our doormat. It also has explicit rules. Growing across frames → arriving; shrinking → leaving; same size crossing the frame → passing by. A pet or shopping bags suggest a resident but **don't** decide direction. If it's unclear, the answer is `unknown`, never a guess. Permanent objects in the hallway are not events.
-4. The model must answer in a **JSON schema with closed enums**. Routing reads fields, never free text.
+1. **Trigger:** the doorbell's *person* sensor stays on for ≥ 1 s (rate-limited to one run per 2 min), or the doorbell is pressed.
+2. The automation saves **3 snapshots, about a second apart**, and **`llmvision.image_analyzer`** sends them to Gemini in order, at `temperature 0.1`. The first one is also the photo that goes into the alert.
+3. The prompt contains a **written map of the hallway**: which side is the stairwell, the elevators, the neighbours' doors, our doormat. It also has explicit rules. Facing the camera or growing across frames → arriving; back to the camera or shrinking → leaving; small and distant, crossing the hallway → passing by. A pet or shopping bags suggest a resident but **don't** decide direction. If it's unclear, the answer is `unknown`, never a guess. Permanent objects in the hallway are not events.
+4. The model must answer in a **JSON schema with closed enums**, and fills in `facing` and `size_trend` before `location`. Routing reads fields, never free text. If the fields contradict each other, the automation corrects the direction.
 5. **Context veto:** if the smart lock changed state in the last 150 s, whoever is at the door is almost certainly a resident, so it's not urgent.
 6. **Four-way router:** *fallback* (AI failed → still send the photo), *urgent* (bell, or a stranger at the door → high-priority push + photo + Telegram to both phones), *short* (passed too fast → quiet push, no photo), *normal*.
 7. **Voice** only when it matters (at the door / arriving / bell / AI down), and only between 08:00 and 23:00.
@@ -214,6 +220,8 @@ Sanitised YAML for the quiet hours and the known-exit check: [`examples/quiet-ho
 {
   "title": "Resident coming home",
   "description": "A person with shopping bags comes from the elevators toward our doormat; the figure grows across the sequence and faces the camera — entering the home.",
+  "facing": "toward_camera",     // toward_camera | away_from_camera | sideways | not_visible
+  "size_trend": "growing",        // growing | shrinking | same | single_frame
   "location": "arriving_home",   // at_door | arriving_home | leaving_home | hallway_passing | stairwell | garbage | elevators | unknown | empty
   "subject": "resident",         // delivery | neighbor | stranger | resident | child | pet | object | none
   "alert": "ignore"              // high | normal | ignore
@@ -226,7 +234,7 @@ Sanitised YAML for the quiet hours and the known-exit check: [`examples/quiet-ho
 <img src="assets/door-ai-courier.png" alt="Door AI simulator: courier at the door, urgent" width="100%">
 </details>
 
-**Every AI step has a dumb fallback.** The vision call runs with `continue_on_error`. If Gemini times out, the automation still delivers the photo with *"couldn't analyse, take a look"*, and still speaks. A cloud hiccup never swallows an alert.
+**Every AI step has a dumb fallback.** The vision call runs with `continue_on_error`. If Gemini fails, a second provider gets the photo, and then Gemini is tried once more. If all of them fail, the automation still delivers the photo with *"couldn't analyse, take a look"*, and still speaks. A cloud hiccup never swallows an alert.
 
 Sanitised source: [`examples/door-camera-ai.yaml`](examples/door-camera-ai.yaml)
 
@@ -275,7 +283,7 @@ Twelve views, built by hand with **mushroom cards, card-mod and layout-card**. T
 
 - **Platform:** Home Assistant 2026.12 on Home Assistant OS, with 11 add-ons (Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, MCP server…).
 - **Automation style:** modern `triggers:` / `actions:` syntax, trigger IDs + `choose` routers, `variables` blocks to keep templates readable, `namespace()` loops for inventories, and an explicit `mode` / `max_exceeded` per automation.
-- **AI:** LLM Vision (HACS) with Google Gemini, using structured JSON output with enum constraints, stream (multi-frame) and single-image analysis, and a timeline calendar.
+- **AI:** LLM Vision (HACS) with Google Gemini, using structured JSON output with enum constraints, multi-frame and single-image analysis, a second provider as backup, and a timeline calendar.
 - **UI:** mushroom, card-mod (with a `style: >` fold scalar so Jinja is evaluated), layout-card grid, vertical-stack-in-card, apexcharts, mini-graph, navbar-card for a one-thumb bottom nav, and picture-elements floorplan.
 - **Integrations of note:** Home Front Command alerts, the national utility's smart meter, Reolink, Dreame and Roborock, LG ThinQ / webOS, Broadlink, UptimeRobot, Waze travel time, PirateWeather.
 

@@ -254,7 +254,7 @@ button{font-family:inherit;cursor:pointer}
 .scen{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px;direction:rtl}
 .scen button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text-2);font-size:13.5px;font-weight:600}
 .scen button.on{color:#04121a;background:var(--teal);border-color:transparent}
-.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .frm{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:#0b0f14;transition:border-color .2s,box-shadow .2s}
 .frm svg{width:100%;height:100%;display:block}
 .frm .n{position:absolute;top:6px;left:8px;font-family:var(--mono);font-size:10.5px;color:rgba(255,255,255,.75);background:rgba(0,0,0,.45);padding:1px 6px;border-radius:6px}
@@ -342,9 +342,9 @@ html:has(.shot){scroll-behavior:auto}
     <a class="btn" href="https://github.com/galasulin/smart-home-showcase"><svg class="ico" data-i="github"></svg>Read on GitHub</a>
   </div>
   <div class="stats">
-    <div class="stat rv"><b class="num">765</b><span>entities</span></div>
-    <div class="stat rv"><b class="num">91</b><span>automations</span></div>
-    <div class="stat rv"><b class="num">59</b><span>integrations</span></div>
+    <div class="stat rv"><b class="num">777</b><span>entities</span></div>
+    <div class="stat rv"><b class="num">92</b><span>automations</span></div>
+    <div class="stat rv"><b class="num">61</b><span>integrations</span></div>
     <div class="stat rv"><b class="num">38</b><span>HACS components</span></div>
     <div class="stat rv"><b class="num">11</b><span>add-ons</span></div>
     <div class="stat rv"><b class="num">12</b><span>dashboard views</span></div>
@@ -508,7 +508,7 @@ html:has(.shot){scroll-behavior:auto}
 <section class="section wrap" id="door">
   <div class="eyebrow">The flagship automation</div>
   <h2>A doorbell camera that knows which way you're walking.</h2>
-  <p class="lead">A single snapshot can't tell you whether someone is coming home or leaving, and that's where most "person detected" alerts go wrong. So I don't send the model one frame. I stream <b>four frames across four seconds</b> to Gemini, along with a written map of the hallway and a strict JSON schema. Direction comes from how the person's size changes across the frames. The answer then drives a four-way notification router.</p>
+  <p class="lead">A single snapshot can't tell you whether someone is coming home or leaving, and that's where most "person detected" alerts go wrong. So I don't send the model one frame. I send <b>three ordered snapshots, about a second apart,</b> to Gemini, along with a written map of the hallway and a strict JSON schema. Direction comes from which way the person faces and how their size changes across the snapshots. The answer then drives a four-way notification router.</p>
 
   <div class="door">
     <div class="panel">
@@ -540,7 +540,7 @@ html:has(.shot){scroll-behavior:auto}
   <div class="eyebrow">What runs the house</div>
   <h2>Twelve systems, one nervous system.</h2>
   <div class="mods">
-    <div class="mod rv" style="--mc:var(--teal)"><svg class="ico" data-i="cctv"></svg><h3>Front-door vision AI</h3><p>A 4-frame / 4-second stream analysis with Gemini, a written hallway map and an enum-constrained JSON schema. It tells a resident coming home apart from a neighbour passing by or a courier at the door, and ignores permanent objects in the corridor.</p><span class="tag">llmvision.stream_analyzer · Reolink · Frigate</span></div>
+    <div class="mod rv" style="--mc:var(--teal)"><svg class="ico" data-i="cctv"></svg><h3>Front-door vision AI</h3><p>Three ordered snapshots, about a second apart, analysed by Gemini with a written hallway map and an enum-constrained JSON schema, and a second provider as backup. It tells a resident coming home apart from a neighbour passing by or a courier at the door, and ignores permanent objects in the corridor.</p><span class="tag">llmvision.image_analyzer · Reolink · Frigate</span></div>
     <div class="mod rv" style="--mc:var(--red)"><svg class="ico" data-i="alarmLight"></svg><h3>Home Front Command choreography</h3><p>When a siren alert hits the area, the house turns on the shelter-path lights, closes all six shutters, switches the AC off, sends critical pushes that bypass silent mode, and counts down out loud in Hebrew on the living-room speaker.</p><span class="tag">oref_alert · mode: restart · he-IL TTS</span></div>
     <div class="mod rv" style="--mc:var(--sky)"><svg class="ico" data-i="send"></svg><h3>Telegram command center</h3><p>Commands like <code>/salon</code> or <code>/entrance</code>, or just typing "מה קורה בסלון?", grab a live frame and get a one-line description from Gemini. Inline keyboards turn off lights, close shutters or stop the AC. Everything is locked to an allow-list of two user IDs.</p><span class="tag">telegram_bot · inline_keyboard · allow-list</span></div>
     <div class="mod rv" style="--mc:var(--green)"><svg class="ico" data-i="homeExportOutline"></svg><h3>Leaving-home summary</h3><p>Three minutes after a phone leaves the home zone, it gets one message listing which lights are on, which shutters are open and at what %, whether the AC, lock and water heater are on, and one-tap buttons to fix each of them.</p><span class="tag">person · for: 3 min · Jinja inventory</span></div>
@@ -620,7 +620,7 @@ html:has(.shot){scroll-behavior:auto}
   <g>
     <rect x="516" y="44" width="380" height="524" rx="20" fill="url(#core)" stroke="#3b5283" stroke-width="1.5"/>
     <text x="536" y="76" font-size="17" font-weight="800" fill="#e9eef8">Home Assistant core</text>
-    <text x="536" y="96" font-size="12" fill="#a3aec4">765 entities · 38 domains · 11 add-ons</text>
+    <text x="536" y="96" font-size="12" fill="#a3aec4">777 entities · 38 domains · 11 add-ons</text>
 
     <rect x="536" y="112" width="340" height="96" rx="12" fill="#0d1628" stroke="#2a3a5c"/>
     <text x="552" y="136" font-size="13" font-weight="700" fill="#ef9f27">Automations (91)</text>
@@ -642,7 +642,7 @@ html:has(.shot){scroll-behavior:auto}
 
     <rect x="536" y="328" width="340" height="124" rx="12" fill="url(#ai)" stroke="#2f7f79"/>
     <text x="552" y="354" font-size="13" font-weight="700" fill="#5eead4">LLM Vision → Google Gemini</text>
-    <text x="552" y="376" font-size="12" fill="#b6e7e1">stream_analyzer · 4 frames / 4 s · JSON schema</text>
+    <text x="552" y="376" font-size="12" fill="#b6e7e1">image_analyzer · 3 snapshots · JSON schema</text>
     <text x="552" y="394" font-size="12" fill="#b6e7e1">image_analyzer for on-demand Telegram looks</text>
     <text x="552" y="412" font-size="12" fill="#b6e7e1">timeline calendar → daily / weekly digests</text>
     <text x="552" y="436" font-size="11" fill="#5eead4">only a few camera frames leave the LAN</text>
@@ -705,8 +705,8 @@ html:has(.shot){scroll-behavior:auto}
   <div class="eyebrow">Engineering notes</div>
   <h2>Seven decisions worth reading about.</h2>
   <div class="dec">
-    <div class="dc rv"><div class="n">01 · perception</div><h3>Direction comes from change over time, never from one frame</h3><p>The first version described a single snapshot and got "leaving vs arriving" wrong. Now the model compares size across four frames: growing means arriving, shrinking means leaving, and the same size crossing the frame means passing by. A pet or shopping bags suggest a resident, but they don't decide direction. If it's unclear, the answer is <code>unknown</code>, never a guess.</p></div>
-    <div class="dc rv"><div class="n">02 · contracts</div><h3>The model returns a schema, not prose</h3><p>Location, subject and alert level are closed enums, and the temperature is 0.2. Routing reads fields, not free text. The one free-text field (the Hebrew description) is only shown to humans, never branched on.</p></div>
+    <div class="dc rv"><div class="n">01 · perception</div><h3>Direction comes from change over time, never from one frame</h3><p>The first version described a single snapshot and got "leaving vs arriving" wrong. Now the model compares size across three ordered snapshots: growing means arriving, shrinking means leaving, and the same size crossing the frame means passing by. A pet or shopping bags suggest a resident, but they don't decide direction. If it's unclear, the answer is <code>unknown</code>, never a guess.</p></div>
+    <div class="dc rv"><div class="n">02 · contracts</div><h3>The model returns a schema, not prose</h3><p>Location, subject and alert level are closed enums, and the temperature is 0.1. Routing reads fields, not free text. The one free-text field (the Hebrew description) is only shown to humans, never branched on.</p></div>
     <div class="dc rv"><div class="n">03 · context</div><h3>Let other sensors veto a false alarm</h3><p>If the smart lock changed state in the last 150 s, someone at the door is almost certainly a resident. That single variable turns what used to be a nightly false "stranger at the door" into a normal note.</p></div>
     <div class="dc rv"><div class="n">04 · degradation</div><h3>Every AI path has a dumb fallback</h3><p>If Gemini times out, the automation still sends the photo with "couldn't analyse, take a look", and it still speaks. <code>continue_on_error</code> is set on the AI step so a cloud hiccup never swallows an alert.</p></div>
     <div class="dc rv"><div class="n">05 · ergonomics</div><h3>Ask, don't act, when you might be wrong</h3><p>Shutters close automatically only in an emergency. For heat, sun and rain the house proposes and a person taps a button. Automation that fights the people living in the house gets turned off, and then it helps nobody.</p></div>
@@ -881,7 +881,7 @@ function frameSVG(p,idx){
 }
 function drawScen(){
   $('#scen').innerHTML = Object.entries(SC).map(([k,v])=>`<button data-sc="${k}" class="${k===cur?'on':''}">${v.label}</button>`).join('');
-  $('#frames').innerHTML = SC[cur].f.map((p,i)=>`<div class="frm" id="f${i}">${frameSVG(p,i)}<span class="n">t+${i}s</span></div>`).join('');
+  $('#frames').innerHTML = SC[cur].f.slice(0,3).map((p,i)=>`<div class="frm" id="f${i}">${frameSVG(p,i)}<span class="n">t+${i}s</span></div>`).join('');
 }
 $('#scen').addEventListener('click',e=>{const b=e.target.closest('[data-sc]'); if(!b||busy) return; cur=b.dataset.sc; drawScen(); resetOut();});
 function resetOut(){ $('#json').innerHTML=''; document.querySelectorAll('.rt').forEach(r=>r.classList.remove('on')); $('#tts').classList.remove('on'); $('#ttsT').textContent='הקראה ברמקול: —'; $('#aiStatusT').textContent='Waiting for an event…'; }
@@ -896,18 +896,18 @@ const sleep=ms=>new Promise(r=>setTimeout(r, reduce?0:ms));
 async function runAI(instant){
   if(busy) return; busy=true; resetOut();
   const sc=SC[cur], st=$('#aiStatus'), js=$('#json');
-  if(!instant){ for(let i=0;i<4;i++){ document.querySelectorAll('.frm').forEach(f=>f.classList.remove('hot')); $('#f'+i).classList.add('hot'); await sleep(320);} document.querySelectorAll('.frm').forEach(f=>f.classList.remove('hot')); }
-  st.classList.add('busy'); $('#aiStatusT').textContent = sc.trig==='visitor' ? 'Trigger: visitor (doorbell) · streaming 4 frames to Gemini…' : 'Trigger: person ≥ 2 s · streaming 4 frames to Gemini…';
+  if(!instant){ for(let i=0;i<3;i++){ document.querySelectorAll('.frm').forEach(f=>f.classList.remove('hot')); $('#f'+i).classList.add('hot'); await sleep(320);} document.querySelectorAll('.frm').forEach(f=>f.classList.remove('hot')); }
+  st.classList.add('busy'); $('#aiStatusT').textContent = sc.trig==='visitor' ? 'Trigger: visitor (doorbell) · sending 3 snapshots to Gemini…' : 'Trigger: person ≥ 1 s · sending 3 snapshots to Gemini…';
   await sleep(instant?0:900); st.classList.remove('busy');
   const recent = $('#recent').checked;
   let route, tts=false, ttsText='';
   const isVisitor = sc.trig==='visitor';
   if(sc.fail){
     $('#aiStatusT').textContent='continue_on_error → fallback branch';
-    js.innerHTML = `<span class="e">llmvision.stream_analyzer: provider timeout (503)</span>\n<span class="k">ai_ok</span> = false\n\n→ photo is still delivered, marked "couldn't analyse — take a look"`;
+    js.innerHTML = `<span class="e">llmvision.image_analyzer: both providers failed</span>\n<span class="k">ai_ok</span> = false\n\n→ photo is still delivered, marked "couldn't analyse — take a look"`;
     route='fallback'; tts=true; ttsText='"שים לב, מישהו בכניסה"';
   } else {
-    $('#aiStatusT').textContent='response_format: json · temperature 0.2 · max_tokens 350';
+    $('#aiStatusT').textContent='response_format: json · temperature 0.1 · max_tokens 400';
     const html = jsonHTML(sc.out);
     if(instant) js.innerHTML=html; else { const tmp=document.createElement('div'); tmp.innerHTML=html; const text=tmp.textContent; let i=0; js.textContent=''; while(i<text.length){ i+=6; js.textContent=text.slice(0,i); await sleep(12);} js.innerHTML=html; }
     const o=sc.out; const urgent = isVisitor || (!recent && (o.alert==='high' || o.location==='at_door'));

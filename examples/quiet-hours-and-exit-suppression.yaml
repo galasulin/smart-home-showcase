@@ -45,4 +45,4 @@ automation:
         value_template: >
           {{ (now() - states.lock.front_door.last_changed).total_seconds() > 150 }}
     actions:
-      - action: script.door_camera_analyse   # 4 frames over 4 s -> vision model -> JSON verdict
+      - action: script.door_camera_analyse   # 3 ordered snapshots -> vision model -> JSON verdict
