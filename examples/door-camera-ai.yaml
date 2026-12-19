@@ -4,15 +4,16 @@
 # exposes person / visitor binary sensors, and scripts/notify_household.
 alias: "Front door — AI description"
 description: >
-  Streams 4 frames over 4 seconds to the vision model so it can judge the
-  direction of movement, then routes the alert by what the model returned.
+  Takes 3 snapshots about a second apart and sends them in order to the vision
+  model so it can judge the direction of movement, checks the answer against
+  itself, then routes the alert by what the model returned.
 mode: single
 max_exceeded: silent
 triggers:
   - trigger: state
     entity_id: binary_sensor.front_door_person
     to: "on"
-    for: { seconds: 2 }
+    for: { seconds: 1 }
     id: person
   - trigger: state
     entity_id: binary_sensor.front_door_visitor   # doorbell press
@@ -28,34 +29,47 @@ conditions:
         value_template: >
           {{ (as_timestamp(now()) - as_timestamp(this.attributes.last_triggered or '1970-01-01')) > 120 }}
 actions:
-  - alias: "Analyse a 4-second clip, not a single frame"
-    action: llmvision.stream_analyzer
+  - alias: "Three snapshots in order, from the moment of detection"
+    repeat:
+      count: 3
+      sequence:
+        - action: camera.snapshot
+          continue_on_error: true
+          target: { entity_id: camera.front_door_snapshot }
+          data: { filename: "/media/front_door/frame_{{ repeat.index }}.jpg" }
+  - alias: "Analyse the three snapshots, not a single frame"
+    # The real automation repeats this step with a second provider when
+    # ai_result has no structured_response (an error, or the quota is used up).
+    action: llmvision.image_analyzer
     continue_on_error: true          # a cloud hiccup must never swallow the alert
     response_variable: ai_result
     data:
       provider: !secret llmvision_gemini_provider_id
-      image_entity: [camera.front_door]
-      duration: 4
-      max_frames: 4
-      target_width: 1920
-      temperature: 0.2
-      max_tokens: 350
+      image_file: |-
+        /media/front_door/frame_1.jpg
+        /media/front_door/frame_2.jpg
+        /media/front_door/frame_3.jpg
+      target_width: 1280
+      temperature: 0.1
+      max_tokens: 400
       store_in_timeline: true        # feeds the daily / weekly digests
       response_format: json
       title_field: title
       description_field: description
       structure: >-
         {"type":"object","additionalProperties":false,
-         "required":["title","description","location","subject","alert"],
+         "required":["facing","size_trend","title","description","location","subject","alert"],
          "properties":{
+           "facing":{"type":"string","enum":["toward_camera","away_from_camera","sideways","not_visible"]},
+           "size_trend":{"type":"string","enum":["growing","shrinking","same","single_frame"]},
            "title":{"type":"string"},
            "description":{"type":"string"},
            "location":{"type":"string","enum":["at_door","arriving_home","leaving_home","hallway_passing","stairwell","garbage","elevators","unknown","empty"]},
            "subject":{"type":"string","enum":["delivery","neighbor","stranger","resident","child","pet","object","none"]},
            "alert":{"type":"string","enum":["high","normal","ignore"]}}}
       message: |
-        You are analysing a chronological sequence of frames from a short clip
-        recorded by the camera on our apartment door, looking into the building
+        You are analysing up to 3 snapshots of one event, in chronological order,
+        about a second apart, taken by the camera on our apartment door, looking into the building
         hallway. Fisheye lens; at night the image is black-and-white (IR).
 
         Hallway map:
@@ -100,7 +114,14 @@ actions:
       ai_ok: "{{ ai_result is defined and ai_result.structured_response is defined and (ai_result.structured_response.description | default('')) | length > 0 }}"
       ai_desc: "{{ ai_result.structured_response.description if ai_ok else '' }}"
       ai_alert: "{{ ai_result.structured_response.alert | default('normal') if ai_ok else 'normal' }}"
-      ai_loc: "{{ ai_result.structured_response.location | default('empty') if ai_ok else 'empty' }}"
+      ai_face: "{{ ai_result.structured_response.facing | default('') if ai_ok else '' }}"
+      ai_trend: "{{ ai_result.structured_response.size_trend | default('') if ai_ok else '' }}"
+      ai_loc_raw: "{{ ai_result.structured_response.location | default('empty') if ai_ok else 'empty' }}"
+      # Consistency check: someone facing the camera can't be leaving, and the other way round.
+      ai_loc: >
+        {{ 'arriving_home' if (ai_loc_raw == 'leaving_home' and ai_face == 'toward_camera' and ai_trend != 'shrinking')
+           else ('leaving_home' if (ai_loc_raw == 'arriving_home' and ai_face == 'away_from_camera' and ai_trend != 'growing')
+           else ai_loc_raw) }}
       is_urgent: "{{ is_visitor or (not door_used_recently and (ai_alert == 'high' or ai_loc == 'at_door')) }}"
 
   - alias: "Route by what the model returned"
@@ -111,7 +132,7 @@ actions:
           - action: script.notify_household
             data:
               title: "📷 Motion at the front door"
-              message: "Couldn't analyse the clip — take a look at the photo."
+              message: "Couldn't analyse the snapshots — take a look at the photo."
               image: /api/camera_proxy/camera.front_door_snapshot
       - alias: "Urgent — doorbell, or a stranger at the door"
         conditions: "{{ is_urgent }}"
