@@ -38,7 +38,7 @@
 | **Live demo** | [galasulin.github.io/smart-home-showcase](https://galasulin.github.io/smart-home-showcase/) |
 | **Languages** | Hebrew (UI, voice, notifications) · English (docs, examples) |
 
-| 777 | 92 | 61 | 38 | 11 | 12 |
+| 765 | 93 | 60 | 23 | 11 | 12 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | **entities** | **automations** | **integrations** | **HACS components** | **add-ons** | **dashboard views** |
 
@@ -113,16 +113,16 @@ The rule is **local where it matters**: Zigbee never touches a vendor cloud, and
 
 ![Architecture](docs/showcase/architecture.png)
 
-Devices sit at the bottom: a local Zigbee mesh, cameras, and a handful of Wi-Fi and cloud appliances, plus live feeds such as Home Front Command alerts and the national utility's smart meter. Zigbee traffic flows through Zigbee2MQTT into Mosquitto, and video flows through go2rtc and Frigate, so both stay on the LAN. The Home Assistant core runs 92 automations, 11 scripts and the state helpers (counters, timers, 30-day `statistics` sensors). Only the camera vision calls leave the house: LLM Vision sends a few still frames to Gemini, or to a backup provider when Gemini fails, and gets back a JSON object. Every alert goes out through one notification script to Telegram, mobile push, Hebrew TTS and the dashboards.
+Devices sit at the bottom: a local Zigbee mesh, cameras, and a handful of Wi-Fi and cloud appliances, plus live feeds such as Home Front Command alerts and the national utility's smart meter. Zigbee traffic flows through Zigbee2MQTT into Mosquitto, and video flows through go2rtc and Frigate, so both stay on the LAN. The Home Assistant core runs 93 automations, 11 scripts and the state helpers (counters, timers, 30-day `statistics` sensors). Only the camera vision calls leave the house: LLM Vision sends a few still frames to Gemini, or to a backup provider when Gemini fails, and gets back a JSON object. Every alert goes out through one notification script to Telegram, mobile push, Hebrew TTS and the dashboards.
 
 | Layer | What runs there |
 |---|---|
 | **Devices** | Zigbee mesh (mmWave + PIR radars, temperature/humidity, 6 shutter motors, wall switches), doorbell + indoor cameras, smart lock, AC, 2 robot vacuums, TVs, IR/RF hub, intercom, Matter |
 | **Local transport** | Zigbee2MQTT → Mosquitto MQTT · go2rtc / WebRTC for low-latency video · **Frigate NVR** for on-LAN object detection |
-| **Core** | 92 automations (`mode` / `max_exceeded` chosen per job) · 11 scripts · counters, timers, 30-day `statistics` sensors, groups · automatic backups |
+| **Core** | 93 automations (`mode` / `max_exceeded` chosen per job) · 11 scripts · counters, timers, 30-day `statistics` sensors, groups · automatic backups |
 | **AI** | LLM Vision → Google Gemini, with a second provider as backup: `image_analyzer` for the door (3 ordered snapshots), the indoor alert, the nursery night check and the Telegram looks · timeline + digests |
 | **Outputs** | Telegram bot · mobile push (critical channel) · Hebrew TTS with quiet hours · 12 dashboard views · actuators |
-| **Operations** | Studio Code Server · Samba · HACS (38 components) · an MCP server for AI-assisted maintenance |
+| **Operations** | Studio Code Server · Samba · HACS (23 components) · an MCP server for AI-assisted maintenance |
 
 ### Flow
 
@@ -147,7 +147,7 @@ flowchart LR
 | Parameter | Value |
 |---|---|
 | Platform | Home Assistant 2026.12 on Home Assistant OS |
-| Scale | 777 entities · 92 automations · 11 scripts · 61 integrations · 38 HACS components · 11 add-ons · 12 dashboard views |
+| Scale | 765 entities · 93 automations · 11 scripts · 60 integrations · 23 HACS components · 11 add-ons · 12 dashboard views |
 | Add-ons (named) | Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, MCP server |
 | Device transport | Zigbee → Zigbee2MQTT → MQTT (Mosquitto); video via go2rtc / WebRTC; Matter |
 | Door AI trigger | Person sensor on ≥ 1 s, max one run per 2 min, or bell press |
@@ -186,7 +186,14 @@ flowchart LR
 - **A backup model for every camera description.** When the primary model fails or runs out of quota, a second provider gets the image. A description that did not come back in Hebrew is not sent: the door camera builds a Hebrew sentence from the structured fields, and the other cameras ask the backup model.
 - **Nursery night check, exceptions only.** Every 15 minutes at night the working nursery cameras are checked, and a Telegram message goes out only when something needs attention. A quiet night sends nothing.
 - **A TV remote on the dashboard.** Arrows, OK, back and the other remote keys for the living-room TV, inside the room view.
-- **The numbers today (recounted 19.12):** 777 entities · 92 automations · 11 scripts · 61 integrations · 38 HACS components · 11 add-ons, on Home Assistant 2026.12.
+- **Four one-tap scenes.** Good night, leaving home, movie night and morning, as buttons on the home view. Each one sets lights and shutters together. Leaving home closes every shutter except the balcony one: if that is open, both phones get a question with "yes, close" and "no, leave it". It closes only on a yes, and with no answer within a minute it stays as it is.
+- **A memory leak, found on a graph.** After every restart the machine's memory climbed about 30 MiB an hour until the LLM Vision integration was reloaded. The first fix, an automation that reloads it five minutes after start-up, looked done. On the next restart it failed quietly, because the reload action takes one entry ID and it was given a list, and memory went from 3.2 GB to 4.5 GB in under two days. It now reloads the entries one at a time. In the first hour measured after that, memory stayed level. This works around the leak; it does not fix the integration itself.
+- **The building intercom camera on the dashboard, through go2rtc.** Its stream arrives over UDP, which Home Assistant's own stream worker could not receive here. go2rtc takes it in and hands Home Assistant a local TCP stream and a still image.
+- **One entrance panel.** The door camera and the building entrance side by side, with the lock's last activity, door openings this week, a quick reply through the doorbell, and the siren behind a confirmation.
+- **A timeline of camera events.** The latest events with a picture, a short AI description and the time, right on the home view.
+- **Furniture in the 3D model.** The live model now has the sofa, beds, dining table, wardrobes and kitchen in place, so rooms are easy to tell apart.
+- **All dashboards moved from YAML to storage mode.** The older dashboards were YAML files. All seven are now stored by Home Assistant and can be edited in its UI.
+- **The numbers today (recounted 22.12):** 765 entities · 93 automations · 11 scripts · 60 integrations · 23 HACS components · 11 add-ons, on Home Assistant 2026.12.
 
 ## What's new (Oct 2026)
 
