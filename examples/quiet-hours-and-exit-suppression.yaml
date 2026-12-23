@@ -1,7 +1,7 @@
 # Two Oct 2026 additions, sanitised: placeholder entity IDs and !secret only.
 #
 # 1) Quiet hours: no spoken announcements 23:00-08:00; Telegram and mobile push always go out.
-# 2) A known exit suppresses the door-camera alert: if the lock changed recently,
+# 2) A known exit suppresses the door-camera alert: if the lock was just used,
 #    a person leaving through the door is one of us, not an alert.
 
 script:
@@ -40,7 +40,7 @@ automation:
         entity_id: binary_sensor.front_door_person
         to: "on"
     conditions:
-      # the lock moved recently -> someone at home just opened it from inside
+      # the lock was just used (60 s is an example value, pick your own) -> someone at home just opened it from inside
       - condition: template
         value_template: >
           {{ (now() - states.lock.front_door.last_changed).total_seconds() > 60 }}
