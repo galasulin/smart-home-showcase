@@ -105,7 +105,7 @@ The rule is **local where it matters**: Zigbee never touches a vendor cloud, and
 | **Leaving-home summary** | Three minutes after a phone leaves the zone, one message lists every light still on, every open shutter with its %, and the AC, lock and water heater, each with **a one-tap fix button**. |
 | **mmWave presence fan** | PIR + mmWave radar. Starts only after **a full minute of radar-confirmed presence** and has **three independent off-paths**, so a stuck sensor can't leave it running. |
 | **Self-healing and forecasting** | Zigbee restarts itself and escalates. **Battery death is predicted** from a 30-day drain trend, 45 days ahead. Backups are audited, websites are probed for uptime, an energy watchdog flags a +40% day. |
-| **Known-exit suppression** | If the smart lock changed in the **last 150 seconds**, a person at the door is one of us leaving, so the alert is suppressed. |
+| **Known-exit suppression** | If the smart lock was **just used**, a person at the door is one of us leaving, so the alert is suppressed. |
 | **Quiet hours** | No spoken announcements **23:00–08:00**. Telegram and mobile push always go out. |
 | **Hand-built dashboards** | 12 views with mushroom, card-mod and layout-card, glass surfaces, a coloured 3 px top rail per domain, Jinja-driven state, native right-to-left. |
 
@@ -133,7 +133,7 @@ flowchart LR
     B -.->|error / quota| G[Backup provider]
     G --> H
     G -.->|also failed| F[Fallback:<br/>photo + 'take a look']
-    H --> C{Lock changed<br/>in last 150 s?}
+    H --> C{Lock<br/>just used?}
     C -->|yes| N[Normal note]
     C -->|no| R{4-way router}
     R --> U[Urgent: high-priority push<br/>+ photo + Telegram]
@@ -153,7 +153,7 @@ flowchart LR
 | Door AI trigger | Person sensor on ≥ 1 s, max one run per 2 min, or bell press |
 | Door AI request | `llmvision.image_analyzer`, 3 ordered snapshots about 1 s apart, `temperature 0.1`, `continue_on_error` · backup provider, then one more try with the primary model |
 | Door AI output schema | `facing` (4 enum values) · `size_trend` (4) · `location` (9) · `subject` (8) · `alert` (3: `high` / `normal` / `ignore`) + Hebrew `title` / `description` |
-| False-alarm veto window | Lock state change within 150 s |
+| False-alarm veto window | Recent smart-lock activity |
 | Alert response | Critical push · shutter group to 0 % · AC off · spoken countdown 30 → 5 s · `mode: restart` |
 | Presence fan | 60 s continuous mmWave presence to start · 3 independent off-paths |
 | Battery forecast | `statistics` sensor (`change`, `max_age` 30 days) per battery · warns at ≤ 45 days left |
@@ -170,7 +170,7 @@ flowchart LR
 |:-:|---|---|---|
 | 01 | **Direction from change over time, not from one frame** | A single snapshot can't tell arriving from leaving. Three ordered frames, the way the person faces and explicit size-change rules can. | More tokens and about 2 s of latency per event. |
 | 02 | **The model returns a schema, not prose** | Closed enums + low temperature make routing deterministic. The Hebrew free text is for humans only. | Anything outside the enums becomes `unknown`. |
-| 03 | **Let other sensors veto a false alarm** | "The lock moved in the last 150 s" turned a nightly false "stranger at the door" into a normal note. | A stranger arriving right after a resident leaves is downgraded. |
+| 03 | **Let other sensors veto a false alarm** | "The lock was just used" turned a nightly false "stranger at the door" into a normal note. | It only works if the lock reports its state reliably. |
 | 04 | **Every AI path has a dumb fallback** | `continue_on_error` + a photo-only branch: if the cloud is down you still get the picture. | Extra branches to maintain and test. |
 | 05 | **Ask, don't act, when you might be wrong** | Shutters close automatically only in emergencies. Sun, heat and rain produce a question and a button. | Comfort actions need a tap. |
 | 06 | **One notification script, one change point** | `audience` / `critical` / `keyboard` / `channels` fields. Swapping a phone means editing one file, not 60 automations. | Every automation depends on one script. |
@@ -198,7 +198,7 @@ flowchart LR
 ## What's new (Oct 2026)
 
 - **Door video analysis with `stream_analyzer`.** The front-door camera now sends **4 frames over 4 seconds** to the vision model, and the prompt carries a written map of the hallway's geography. That is what lets it tell **a neighbour walking past while someone stands at our door** apart from a visitor for us.
-- **No false alarm on a known exit.** If the smart lock changed in the **last 150 seconds**, a person at the door is one of us leaving, so the alert is suppressed.
+- **No false alarm on a known exit.** If the smart lock was **just used**, a person at the door is one of us leaving, so the alert is suppressed.
 - **Guest-toilet fan on mmWave presence.** It starts only after **a full minute of continuous presence**, and it has **three independent ways to turn off**.
 - **TS130F shutters keep their calibration.** These shutter modules were losing their end-stop calibration. The fix is in the **device settings over MQTT**, not in a workaround automation.
 - **Quiet hours.** No spoken announcements **23:00–08:00**; Telegram and mobile push always go out.
@@ -216,7 +216,7 @@ Sanitised YAML for the quiet hours and the known-exit check: [`examples/quiet-ho
 2. The automation saves **3 snapshots, about a second apart**, and **`llmvision.image_analyzer`** sends them to Gemini in order, at `temperature 0.1`. The first one is also the photo that goes into the alert.
 3. The prompt contains a **written map of the hallway**: which side is the stairwell, the elevators, the neighbours' doors, our doormat. It also has explicit rules. Facing the camera or growing across frames → arriving; back to the camera or shrinking → leaving; small and distant, crossing the hallway → passing by. A pet or shopping bags suggest a resident but **don't** decide direction. If it's unclear, the answer is `unknown`, never a guess. Permanent objects in the hallway are not events.
 4. The model must answer in a **JSON schema with closed enums**, and fills in `facing` and `size_trend` before `location`. Routing reads fields, never free text. If the fields contradict each other, the automation corrects the direction.
-5. **Context veto:** if the smart lock changed state in the last 150 s, whoever is at the door is almost certainly a resident, so it's not urgent.
+5. **Context veto:** if the smart lock was just used, whoever is at the door is almost certainly a resident, so it's not urgent.
 6. **Four-way router:** *fallback* (AI failed → still send the photo), *urgent* (bell, or a stranger at the door → high-priority push + photo + Telegram to both phones), *short* (passed too fast → quiet push, no photo), *normal*.
 7. **Voice** only when it matters (at the door / arriving / bell / AI down), and only between 08:00 and 23:00.
 

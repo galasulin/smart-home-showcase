@@ -106,10 +106,11 @@ actions:
   - alias: "Unpack the answer"
     variables:
       is_visitor: "{{ trigger.id == 'visitor' }}"
-      # If the lock moved in the last 150 s, whoever is at the door is almost
+      # If the lock was just used, whoever is at the door is almost
       # certainly a resident — this single check killed the nightly false alarms.
+      lock_window_s: 60   # example value, pick your own
       door_used_recently: >
-        {{ (as_timestamp(now()) - as_timestamp(states.lock.front_door.last_changed)) < 150
+        {{ (as_timestamp(now()) - as_timestamp(states.lock.front_door.last_changed)) < lock_window_s
            if states.lock.front_door is not none else false }}
       ai_ok: "{{ ai_result is defined and ai_result.structured_response is defined and (ai_result.structured_response.description | default('')) | length > 0 }}"
       ai_desc: "{{ ai_result.structured_response.description if ai_ok else '' }}"

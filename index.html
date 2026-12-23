@@ -517,7 +517,7 @@ html:has(.shot){scroll-behavior:auto}
       <div class="scen" id="scen"></div>
       <div class="frames" id="frames"></div>
       <div class="legend"><span><b>Right</b> · fire door → stairwell</span><span><b>Far left</b> · elevators</span><span><b>Left</b> · neighbours' doors</span><span><b>Bottom centre</b> · our doormat</span></div>
-      <label class="opt"><input type="checkbox" id="recent"> The smart lock changed state less than 150 s ago (a resident is using the door)</label>
+      <label class="opt"><input type="checkbox" id="recent"> The smart lock was just used (a resident is using the door)</label>
       <button class="sbtn run" id="runAi"><svg class="ico" data-i="brain"></svg>Run analysis</button>
     </div>
     <div class="panel">
@@ -708,7 +708,7 @@ html:has(.shot){scroll-behavior:auto}
   <div class="dec">
     <div class="dc rv"><div class="n">01 · perception</div><h3>Direction comes from change over time, never from one frame</h3><p>The first version described a single snapshot and got "leaving vs arriving" wrong. Now the model compares size across three ordered snapshots: growing means arriving, shrinking means leaving, and the same size crossing the frame means passing by. A pet or shopping bags suggest a resident, but they don't decide direction. If it's unclear, the answer is <code>unknown</code>, never a guess.</p></div>
     <div class="dc rv"><div class="n">02 · contracts</div><h3>The model returns a schema, not prose</h3><p>Location, subject and alert level are closed enums, and the temperature is 0.1. Routing reads fields, not free text. The one free-text field (the Hebrew description) is only shown to humans, never branched on.</p></div>
-    <div class="dc rv"><div class="n">03 · context</div><h3>Let other sensors veto a false alarm</h3><p>If the smart lock changed state in the last 150 s, someone at the door is almost certainly a resident. That single variable turns what used to be a nightly false "stranger at the door" into a normal note.</p></div>
+    <div class="dc rv"><div class="n">03 · context</div><h3>Let other sensors veto a false alarm</h3><p>If the smart lock was just used, someone at the door is almost certainly a resident. That single variable turns what used to be a nightly false "stranger at the door" into a normal note.</p></div>
     <div class="dc rv"><div class="n">04 · degradation</div><h3>Every AI path has a dumb fallback</h3><p>If Gemini times out, the automation still sends the photo with "couldn't analyse, take a look", and it still speaks. <code>continue_on_error</code> is set on the AI step so a cloud hiccup never swallows an alert.</p></div>
     <div class="dc rv"><div class="n">05 · ergonomics</div><h3>Ask, don't act, when you might be wrong</h3><p>Shutters close automatically only in an emergency. For heat, sun and rain the house proposes and a person taps a button. Automation that fights the people living in the house gets turned off, and then it helps nobody.</p></div>
     <div class="dc rv"><div class="n">06 · maintainability</div><h3>One notification script, one change point</h3><p>Every alert goes through a single script with <code>audience</code>, <code>critical</code> and <code>keyboard</code> fields. Swapping a phone means editing one place instead of 60 automations.</p></div>
