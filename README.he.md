@@ -40,7 +40,7 @@
 | **דמו חי** | [galasulin.github.io/smart-home-showcase](https://galasulin.github.io/smart-home-showcase/) |
 | **שפות** | עברית (ממשק, הקראה, התראות) · אנגלית (תיעוד ודוגמאות) |
 
-| 765 | 93 | 60 | 23 | 11 | 12 |
+| 770 | 93 | 60 | 23 | 11 | 12 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | **ישויות** | **אוטומציות** | **אינטגרציות** | **רכיבי HACS** | **תוספים** | **מסכי דשבורד** |
 
@@ -53,7 +53,7 @@
 <td width="33%"><a href="assets/dashboard-alert.png"><img src="assets/dashboard-alert.png" width="100%"></a><br><sub><b>מצב התראה</b> · ספירה לאחור ומה הבית כבר עשה (שחזור)</sub></td>
 </tr>
 <tr>
-<td><a href="assets/mobile.png"><img src="assets/mobile.png" width="100%"></a><br><sub><b>מובייל</b> · בית, נוכחות ומנעול, חשמל</sub></td>
+<td><a href="assets/mobile.png"><img src="assets/mobile.png" width="100%"></a><br><sub><b>מובייל</b> · בית, חדרים, חשמל</sub></td>
 <td><a href="assets/door-ai-arriving.png"><img src="assets/door-ai-arriving.png" width="100%"></a><br><sub><b>AI בדלת</b> · דייר חוזר הביתה, בלי התראה</sub></td>
 <td><a href="assets/door-ai-courier.png"><img src="assets/door-ai-courier.png" width="100%"></a><br><sub><b>AI בדלת</b> · שליח בדלת, מסלול דחוף</sub></td>
 </tr>
@@ -64,7 +64,7 @@
 </tr>
 </table>
 
-<sub>צילומי מסך אמיתיים מהמערכת הרצה, כרטיס אחרי כרטיס. לפני הצילום הוחלפו בדף שמות אנשים, כתובות IP וסכומי חשבון, ותוכנית הדירה האמיתית הוחלפה באיור. מסך ההתראה הוא שחזור, כי אי אפשר לביים התראה אמיתית. תמונות הרקע: תמונת הדמו של <a href="https://github.com/willsanderson/Hemma">Hemma</a> (רישיון MIT) ואיור מקורי.</sub>
+<sub>צילומי מסך אמיתיים מהמערכת הרצה, כרטיס אחרי כרטיס. לפני הצילום הוחלפו בדף שמות אנשים, כתובות IP וסכומי חשבון, תוכנית הדירה האמיתית הוחלפה באיור, מצב הנוכחות והמנעול הוסתר, והתריסים מוצגים סגורים. מסך ההתראה הוא שחזור, כי אי אפשר לביים התראה אמיתית. תמונות הרקע: תמונת הדמו של <a href="https://github.com/willsanderson/Hemma">Hemma</a> (רישיון MIT) ואיור מקורי.</sub>
 
 ### דשבורד V4 (דצמבר 2026)
 
@@ -72,7 +72,7 @@
 <tr>
 <td width="20%" valign="top"><a href="assets/v4/v4-01-home.webp"><img src="assets/v4/v4-01-home.webp" width="100%"></a><br><sub><b>בית</b></sub></td>
 <td width="20%" valign="top"><a href="assets/v4/v4-02-home-plan.webp"><img src="assets/v4/v4-02-home-plan.webp" width="100%"></a><br><sub><b>החדרים במבט</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-03-lock-climate.webp"><img src="assets/v4/v4-03-lock-climate.webp" width="100%"></a><br><sub><b>מנעול ומזגן</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-03-climate.webp"><img src="assets/v4/v4-03-climate.webp" width="100%"></a><br><sub><b>מזגן</b></sub></td>
 <td width="20%" valign="top"><a href="assets/v4/v4-04-shutters.webp"><img src="assets/v4/v4-04-shutters.webp" width="100%"></a><br><sub><b>תריסים</b></sub></td>
 <td width="20%" valign="top"><a href="assets/v4/v4-05-room-parents.webp"><img src="assets/v4/v4-05-room-parents.webp" width="100%"></a><br><sub><b>חדר הורים</b></sub></td>
 </tr>
@@ -87,7 +87,7 @@
 
 <p align="center"><img src="assets/v4/model-3d.gif" alt="מודל תלת-ממד חי של הדירה" width="560"></p>
 
-<sub>צילומי מסך בגודל טלפון מהדשבורד הרץ. לפני הצילום שמות הילדים הוחלפו ב"חדר ילדים", כתובת ה-IP ושמות האתרים הוחלפו, כרטיסי המצלמות הוסתרו, וכל מספר במסכי החשמל הוחלף במספר דמו. מודל התלת-ממד הוא רינדור של הכרטיס עם מצבי דמו; קובץ התוכנית, ה-PDF והמידות לא מתפרסמים.</sub>
+<sub>צילומי מסך בגודל טלפון מהדשבורד הרץ. לפני הצילום שמות הילדים הוחלפו ב"חדר ילדים", כתובת ה-IP ושמות האתרים הוחלפו, כרטיסי המצלמות, הנוכחות והמנעול הוסתרו, התריסים מוצגים סגורים, וכל מספר במסכי החשמל הוחלף במספר דמו. מודל התלת-ממד הוא רינדור של הכרטיס עם מצבי דמו; קובץ התוכנית, ה-PDF והמידות לא מתפרסמים.</sub>
 
 ## מה זה
 
@@ -153,7 +153,7 @@ flowchart LR
 | פרמטר | ערך |
 |---|---|
 | פלטפורמה | Home Assistant 2026.12 על Home Assistant OS |
-| היקף | 765 ישויות · 93 אוטומציות · 11 סקריפטים · 60 אינטגרציות · 23 רכיבי HACS · 11 תוספים · 12 מסכי דשבורד |
+| היקף | 770 ישויות · 93 אוטומציות · 11 סקריפטים · 60 אינטגרציות · 23 רכיבי HACS · 11 תוספים · 12 מסכי דשבורד |
 | תוספים עיקריים | Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, שרת MCP |
 | תעבורת מכשירים | Zigbee ← Zigbee2MQTT ← MQTT ‏(Mosquitto); וידאו דרך go2rtc / WebRTC; ‏Matter |
 | טריגר ה-AI בדלת | חיישן person דולק לפחות שנייה, לכל היותר הרצה אחת ב-2 דקות, או לחיצה על הפעמון |
@@ -199,7 +199,7 @@ flowchart LR
 - **ציר זמן של אירועי מצלמות.** האירועים האחרונים עם תמונה, תיאור קצר של ה-AI ושעה, ישר במסך הבית.
 - **ריהוט במודל התלת-ממד.** במודל החי יש עכשיו ספה, מיטות, שולחן אוכל, ארונות ומטבח במקום שלהם, וקל להבדיל בין החדרים.
 - **כל הלוחות עברו מ-YAML ל-storage.** הלוחות הישנים היו קובצי YAML. עכשיו כל השבעה שמורים ב-Home Assistant ואפשר לערוך אותם בממשק שלו.
-- **המספרים היום (נספרו מחדש ב-22.12):** 765 ישויות · 93 אוטומציות · 11 סקריפטים · 60 אינטגרציות · 23 רכיבי HACS · 11 תוספים, על Home Assistant 2026.12.
+- **המספרים היום (נספרו מחדש ב-29.12):** 770 ישויות · 93 אוטומציות · 11 סקריפטים · 60 אינטגרציות · 23 רכיבי HACS · 11 תוספים, על Home Assistant 2026.12.
 
 ## מה חדש (אוקטובר 2026)
 

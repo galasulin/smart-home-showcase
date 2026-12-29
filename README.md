@@ -38,7 +38,7 @@
 | **Live demo** | [galasulin.github.io/smart-home-showcase](https://galasulin.github.io/smart-home-showcase/) |
 | **Languages** | Hebrew (UI, voice, notifications) · English (docs, examples) |
 
-| 765 | 93 | 60 | 23 | 11 | 12 |
+| 770 | 93 | 60 | 23 | 11 | 12 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | **entities** | **automations** | **integrations** | **HACS components** | **add-ons** | **dashboard views** |
 
@@ -51,7 +51,7 @@
 <td width="33%"><a href="assets/dashboard-alert.png"><img src="assets/dashboard-alert.png" width="100%"></a><br><sub><b>Alert mode</b> · countdown and actions taken (recreation)</sub></td>
 </tr>
 <tr>
-<td><a href="assets/mobile.png"><img src="assets/mobile.png" width="100%"></a><br><sub><b>Mobile</b> · home, presence and lock, electricity</sub></td>
+<td><a href="assets/mobile.png"><img src="assets/mobile.png" width="100%"></a><br><sub><b>Mobile</b> · home, rooms, electricity</sub></td>
 <td><a href="assets/door-ai-arriving.png"><img src="assets/door-ai-arriving.png" width="100%"></a><br><sub><b>Door AI</b> · resident arriving, no alert</sub></td>
 <td><a href="assets/door-ai-courier.png"><img src="assets/door-ai-courier.png" width="100%"></a><br><sub><b>Door AI</b> · courier at the door, urgent route</sub></td>
 </tr>
@@ -62,7 +62,7 @@
 </tr>
 </table>
 
-<sub>Real screenshots of the running system, captured card by card. Before capture, people's names, IP addresses and bill amounts were replaced in the page, and the real floor plan was swapped for an illustration. The alert dashboard is a recreation, since a real alert can't be staged on demand. Backgrounds: the <a href="https://github.com/willsanderson/Hemma">Hemma</a> demo image (MIT) and an original illustration.</sub>
+<sub>Real screenshots of the running system, captured card by card. Before capture, people's names, IP addresses and bill amounts were replaced in the page, the real floor plan was swapped for an illustration, presence and lock state were hidden, and shutters are shown closed. The alert dashboard is a recreation, since a real alert can't be staged on demand. Backgrounds: the <a href="https://github.com/willsanderson/Hemma">Hemma</a> demo image (MIT) and an original illustration.</sub>
 
 ### Dashboard V4 (December 2026)
 
@@ -70,7 +70,7 @@
 <tr>
 <td width="20%" valign="top"><a href="assets/v4/v4-01-home.webp"><img src="assets/v4/v4-01-home.webp" width="100%"></a><br><sub><b>Home</b></sub></td>
 <td width="20%" valign="top"><a href="assets/v4/v4-02-home-plan.webp"><img src="assets/v4/v4-02-home-plan.webp" width="100%"></a><br><sub><b>Rooms at a glance</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-03-lock-climate.webp"><img src="assets/v4/v4-03-lock-climate.webp" width="100%"></a><br><sub><b>Lock and climate</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-03-climate.webp"><img src="assets/v4/v4-03-climate.webp" width="100%"></a><br><sub><b>Climate</b></sub></td>
 <td width="20%" valign="top"><a href="assets/v4/v4-04-shutters.webp"><img src="assets/v4/v4-04-shutters.webp" width="100%"></a><br><sub><b>Shutters</b></sub></td>
 <td width="20%" valign="top"><a href="assets/v4/v4-05-room-parents.webp"><img src="assets/v4/v4-05-room-parents.webp" width="100%"></a><br><sub><b>Parents' room</b></sub></td>
 </tr>
@@ -85,7 +85,7 @@
 
 <p align="center"><img src="assets/v4/model-3d.gif" alt="Live 3D model of the apartment" width="560"></p>
 
-<sub>Phone-size screenshots of the running dashboard. Before capture, children's names became "Kids' room", the IP address and site names were replaced, camera cards were hidden, and every number on the electricity screens was replaced with a demo value. The 3D model is a render of the custom card with demo states; the plan file, the PDF and the dimensions are not published.</sub>
+<sub>Phone-size screenshots of the running dashboard. Before capture, children's names became "Kids' room", the IP address and site names were replaced, camera, presence and lock cards were hidden, shutters are shown closed, and every number on the electricity screens was replaced with a demo value. The 3D model is a render of the custom card with demo states; the plan file, the PDF and the dimensions are not published.</sub>
 
 ## What it is
 
@@ -147,7 +147,7 @@ flowchart LR
 | Parameter | Value |
 |---|---|
 | Platform | Home Assistant 2026.12 on Home Assistant OS |
-| Scale | 765 entities · 93 automations · 11 scripts · 60 integrations · 23 HACS components · 11 add-ons · 12 dashboard views |
+| Scale | 770 entities · 93 automations · 11 scripts · 60 integrations · 23 HACS components · 11 add-ons · 12 dashboard views |
 | Add-ons (named) | Zigbee2MQTT, Mosquitto, Frigate, go2rtc, Matter Server, Studio Code Server, Samba, MCP server |
 | Device transport | Zigbee → Zigbee2MQTT → MQTT (Mosquitto); video via go2rtc / WebRTC; Matter |
 | Door AI trigger | Person sensor on ≥ 1 s, max one run per 2 min, or bell press |
@@ -193,7 +193,7 @@ flowchart LR
 - **A timeline of camera events.** The latest events with a picture, a short AI description and the time, right on the home view.
 - **Furniture in the 3D model.** The live model now has the sofa, beds, dining table, wardrobes and kitchen in place, so rooms are easy to tell apart.
 - **All dashboards moved from YAML to storage mode.** The older dashboards were YAML files. All seven are now stored by Home Assistant and can be edited in its UI.
-- **The numbers today (recounted 22.12):** 765 entities · 93 automations · 11 scripts · 60 integrations · 23 HACS components · 11 add-ons, on Home Assistant 2026.12.
+- **The numbers today (recounted 29.12):** 770 entities · 93 automations · 11 scripts · 60 integrations · 23 HACS components · 11 add-ons, on Home Assistant 2026.12.
 
 ## What's new (Oct 2026)
 
