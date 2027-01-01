@@ -46,18 +46,18 @@
 
 <table>
 <tr>
-<td width="33%"><a href="assets/dashboard-desktop.jpg"><img src="assets/dashboard-desktop.jpg" width="100%"></a><br><sub><b>Home view</b> · glass cards, RTL, live state</sub></td>
-<td width="33%"><a href="assets/dashboard-electricity.png"><img src="assets/dashboard-electricity.png" width="100%"></a><br><sub><b>Electricity</b> · smart meter, bill forecast, tariff</sub></td>
-<td width="33%"><a href="assets/dashboard-alert.png"><img src="assets/dashboard-alert.png" width="100%"></a><br><sub><b>Alert mode</b> · countdown and actions taken (recreation)</sub></td>
+<td width="33%"><a href="assets/dashboard-desktop.jpg"><img src="assets/dashboard-desktop.jpg" width="100%" alt="Home view, glass cards, RTL, live state"></a><br><sub><b>Home view</b> · glass cards, RTL, live state</sub></td>
+<td width="33%"><a href="assets/dashboard-electricity.png"><img src="assets/dashboard-electricity.png" width="100%" alt="Electricity, smart meter, bill forecast, tariff"></a><br><sub><b>Electricity</b> · smart meter, bill forecast, tariff</sub></td>
+<td width="33%"><a href="assets/dashboard-alert.png"><img src="assets/dashboard-alert.png" width="100%" alt="Alert mode, countdown and actions taken (recreation)"></a><br><sub><b>Alert mode</b> · countdown and actions taken (recreation)</sub></td>
 </tr>
 <tr>
-<td><a href="assets/mobile.png"><img src="assets/mobile.png" width="100%"></a><br><sub><b>Mobile</b> · home, rooms, electricity</sub></td>
-<td><a href="assets/door-ai-arriving.png"><img src="assets/door-ai-arriving.png" width="100%"></a><br><sub><b>Door AI</b> · resident arriving, no alert</sub></td>
-<td><a href="assets/door-ai-courier.png"><img src="assets/door-ai-courier.png" width="100%"></a><br><sub><b>Door AI</b> · courier at the door, urgent route</sub></td>
+<td><a href="assets/mobile.png"><img src="assets/mobile.png" width="100%" alt="Mobile, home, rooms, electricity"></a><br><sub><b>Mobile</b> · home, rooms, electricity</sub></td>
+<td><a href="assets/door-ai-arriving.png"><img src="assets/door-ai-arriving.png" width="100%" alt="Door AI, resident arriving, no alert"></a><br><sub><b>Door AI</b> · resident arriving, no alert</sub></td>
+<td><a href="assets/door-ai-courier.png"><img src="assets/door-ai-courier.png" width="100%" alt="Door AI, courier at the door, urgent route"></a><br><sub><b>Door AI</b> · courier at the door, urgent route</sub></td>
 </tr>
 <tr>
-<td><a href="assets/telegram.png"><img src="assets/telegram.png" width="100%"></a><br><sub><b>Telegram bot</b> · AI looks and one-tap fixes (demo)</sub></td>
-<td><a href="assets/home-front-alert.png"><img src="assets/home-front-alert.png" width="100%"></a><br><sub><b>Alert timeline</b> · the first 90 seconds</sub></td>
+<td><a href="assets/telegram.png"><img src="assets/telegram.png" width="100%" alt="Telegram bot, AI looks and one-tap fixes (demo)"></a><br><sub><b>Telegram bot</b> · AI looks and one-tap fixes (demo)</sub></td>
+<td><a href="assets/home-front-alert.png"><img src="assets/home-front-alert.png" width="100%" alt="Alert timeline, the first 90 seconds"></a><br><sub><b>Alert timeline</b> · the first 90 seconds</sub></td>
 <td></td>
 </tr>
 </table>
@@ -68,18 +68,18 @@
 
 <table>
 <tr>
-<td width="20%" valign="top"><a href="assets/v4/v4-01-home.webp"><img src="assets/v4/v4-01-home.webp" width="100%"></a><br><sub><b>Home</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-02-home-plan.webp"><img src="assets/v4/v4-02-home-plan.webp" width="100%"></a><br><sub><b>Rooms at a glance</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-03-climate.webp"><img src="assets/v4/v4-03-climate.webp" width="100%"></a><br><sub><b>Climate</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-04-shutters.webp"><img src="assets/v4/v4-04-shutters.webp" width="100%"></a><br><sub><b>Shutters</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-05-room-parents.webp"><img src="assets/v4/v4-05-room-parents.webp" width="100%"></a><br><sub><b>Parents' room</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-01-home.webp"><img src="assets/v4/v4-01-home.webp" width="100%" alt="Home"></a><br><sub><b>Home</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-02-home-plan.webp"><img src="assets/v4/v4-02-home-plan.webp" width="100%" alt="Rooms at a glance"></a><br><sub><b>Rooms at a glance</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-03-climate.webp"><img src="assets/v4/v4-03-climate.webp" width="100%" alt="Climate"></a><br><sub><b>Climate</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-04-shutters.webp"><img src="assets/v4/v4-04-shutters.webp" width="100%" alt="Shutters"></a><br><sub><b>Shutters</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-05-room-parents.webp"><img src="assets/v4/v4-05-room-parents.webp" width="100%" alt="Parents&#x27; room"></a><br><sub><b>Parents' room</b></sub></td>
 </tr>
 <tr>
-<td width="20%" valign="top"><a href="assets/v4/v4-06-room-kids.webp"><img src="assets/v4/v4-06-room-kids.webp" width="100%"></a><br><sub><b>Kids' room</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-07-room-salon.webp"><img src="assets/v4/v4-07-room-salon.webp" width="100%"></a><br><sub><b>Living room</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-08-electricity.webp"><img src="assets/v4/v4-08-electricity.webp" width="100%"></a><br><sub><b>Electricity</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-09-power-by-device.webp"><img src="assets/v4/v4-09-power-by-device.webp" width="100%"></a><br><sub><b>Cost by device</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-10-floorplan.webp"><img src="assets/v4/v4-10-floorplan.webp" width="100%"></a><br><sub><b>Floor plan overlay</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-06-room-kids.webp"><img src="assets/v4/v4-06-room-kids.webp" width="100%" alt="Kids&#x27; room"></a><br><sub><b>Kids' room</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-07-room-salon.webp"><img src="assets/v4/v4-07-room-salon.webp" width="100%" alt="Living room"></a><br><sub><b>Living room</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-08-electricity.webp"><img src="assets/v4/v4-08-electricity.webp" width="100%" alt="Electricity"></a><br><sub><b>Electricity</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-09-power-by-device.webp"><img src="assets/v4/v4-09-power-by-device.webp" width="100%" alt="Cost by device"></a><br><sub><b>Cost by device</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-10-floorplan.webp"><img src="assets/v4/v4-10-floorplan.webp" width="100%" alt="Floor plan overlay"></a><br><sub><b>Floor plan overlay</b></sub></td>
 </tr>
 </table>
 

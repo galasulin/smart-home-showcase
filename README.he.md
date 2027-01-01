@@ -48,18 +48,18 @@
 
 <table>
 <tr>
-<td width="33%"><a href="assets/dashboard-desktop.jpg"><img src="assets/dashboard-desktop.jpg" width="100%"></a><br><sub><b>מסך הבית</b> · כרטיסי זכוכית, RTL, מצב חי</sub></td>
-<td width="33%"><a href="assets/dashboard-electricity.png"><img src="assets/dashboard-electricity.png" width="100%"></a><br><sub><b>חשמל</b> · מונה חכם, תחזית חשבון, תעריף</sub></td>
-<td width="33%"><a href="assets/dashboard-alert.png"><img src="assets/dashboard-alert.png" width="100%"></a><br><sub><b>מצב התראה</b> · ספירה לאחור ומה הבית כבר עשה (שחזור)</sub></td>
+<td width="33%"><a href="assets/dashboard-desktop.jpg"><img src="assets/dashboard-desktop.jpg" width="100%" alt="מסך הבית, כרטיסי זכוכית, RTL, מצב חי"></a><br><sub><b>מסך הבית</b> · כרטיסי זכוכית, RTL, מצב חי</sub></td>
+<td width="33%"><a href="assets/dashboard-electricity.png"><img src="assets/dashboard-electricity.png" width="100%" alt="חשמל, מונה חכם, תחזית חשבון, תעריף"></a><br><sub><b>חשמל</b> · מונה חכם, תחזית חשבון, תעריף</sub></td>
+<td width="33%"><a href="assets/dashboard-alert.png"><img src="assets/dashboard-alert.png" width="100%" alt="מצב התראה, ספירה לאחור ומה הבית כבר עשה (שחזור)"></a><br><sub><b>מצב התראה</b> · ספירה לאחור ומה הבית כבר עשה (שחזור)</sub></td>
 </tr>
 <tr>
-<td><a href="assets/mobile.png"><img src="assets/mobile.png" width="100%"></a><br><sub><b>מובייל</b> · בית, חדרים, חשמל</sub></td>
-<td><a href="assets/door-ai-arriving.png"><img src="assets/door-ai-arriving.png" width="100%"></a><br><sub><b>AI בדלת</b> · דייר חוזר הביתה, בלי התראה</sub></td>
-<td><a href="assets/door-ai-courier.png"><img src="assets/door-ai-courier.png" width="100%"></a><br><sub><b>AI בדלת</b> · שליח בדלת, מסלול דחוף</sub></td>
+<td><a href="assets/mobile.png"><img src="assets/mobile.png" width="100%" alt="מובייל, בית, חדרים, חשמל"></a><br><sub><b>מובייל</b> · בית, חדרים, חשמל</sub></td>
+<td><a href="assets/door-ai-arriving.png"><img src="assets/door-ai-arriving.png" width="100%" alt="AI בדלת, דייר חוזר הביתה, בלי התראה"></a><br><sub><b>AI בדלת</b> · דייר חוזר הביתה, בלי התראה</sub></td>
+<td><a href="assets/door-ai-courier.png"><img src="assets/door-ai-courier.png" width="100%" alt="AI בדלת, שליח בדלת, מסלול דחוף"></a><br><sub><b>AI בדלת</b> · שליח בדלת, מסלול דחוף</sub></td>
 </tr>
 <tr>
-<td><a href="assets/telegram.png"><img src="assets/telegram.png" width="100%"></a><br><sub><b>בוט טלגרם</b> · מבט AI ותיקון בלחיצה (דמו)</sub></td>
-<td><a href="assets/home-front-alert.png"><img src="assets/home-front-alert.png" width="100%"></a><br><sub><b>ציר ההתראה</b> · 90 השניות הראשונות</sub></td>
+<td><a href="assets/telegram.png"><img src="assets/telegram.png" width="100%" alt="בוט טלגרם, מבט AI ותיקון בלחיצה (דמו)"></a><br><sub><b>בוט טלגרם</b> · מבט AI ותיקון בלחיצה (דמו)</sub></td>
+<td><a href="assets/home-front-alert.png"><img src="assets/home-front-alert.png" width="100%" alt="ציר ההתראה, 90 השניות הראשונות"></a><br><sub><b>ציר ההתראה</b> · 90 השניות הראשונות</sub></td>
 <td></td>
 </tr>
 </table>
@@ -70,18 +70,18 @@
 
 <table>
 <tr>
-<td width="20%" valign="top"><a href="assets/v4/v4-01-home.webp"><img src="assets/v4/v4-01-home.webp" width="100%"></a><br><sub><b>בית</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-02-home-plan.webp"><img src="assets/v4/v4-02-home-plan.webp" width="100%"></a><br><sub><b>החדרים במבט</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-03-climate.webp"><img src="assets/v4/v4-03-climate.webp" width="100%"></a><br><sub><b>מזגן</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-04-shutters.webp"><img src="assets/v4/v4-04-shutters.webp" width="100%"></a><br><sub><b>תריסים</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-05-room-parents.webp"><img src="assets/v4/v4-05-room-parents.webp" width="100%"></a><br><sub><b>חדר הורים</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-01-home.webp"><img src="assets/v4/v4-01-home.webp" width="100%" alt="בית"></a><br><sub><b>בית</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-02-home-plan.webp"><img src="assets/v4/v4-02-home-plan.webp" width="100%" alt="החדרים במבט"></a><br><sub><b>החדרים במבט</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-03-climate.webp"><img src="assets/v4/v4-03-climate.webp" width="100%" alt="מזגן"></a><br><sub><b>מזגן</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-04-shutters.webp"><img src="assets/v4/v4-04-shutters.webp" width="100%" alt="תריסים"></a><br><sub><b>תריסים</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-05-room-parents.webp"><img src="assets/v4/v4-05-room-parents.webp" width="100%" alt="חדר הורים"></a><br><sub><b>חדר הורים</b></sub></td>
 </tr>
 <tr>
-<td width="20%" valign="top"><a href="assets/v4/v4-06-room-kids.webp"><img src="assets/v4/v4-06-room-kids.webp" width="100%"></a><br><sub><b>חדר ילדים</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-07-room-salon.webp"><img src="assets/v4/v4-07-room-salon.webp" width="100%"></a><br><sub><b>סלון</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-08-electricity.webp"><img src="assets/v4/v4-08-electricity.webp" width="100%"></a><br><sub><b>חשמל</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-09-power-by-device.webp"><img src="assets/v4/v4-09-power-by-device.webp" width="100%"></a><br><sub><b>עלות לפי מכשיר</b></sub></td>
-<td width="20%" valign="top"><a href="assets/v4/v4-10-floorplan.webp"><img src="assets/v4/v4-10-floorplan.webp" width="100%"></a><br><sub><b>תוכנית עם מצב חי</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-06-room-kids.webp"><img src="assets/v4/v4-06-room-kids.webp" width="100%" alt="חדר ילדים"></a><br><sub><b>חדר ילדים</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-07-room-salon.webp"><img src="assets/v4/v4-07-room-salon.webp" width="100%" alt="סלון"></a><br><sub><b>סלון</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-08-electricity.webp"><img src="assets/v4/v4-08-electricity.webp" width="100%" alt="חשמל"></a><br><sub><b>חשמל</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-09-power-by-device.webp"><img src="assets/v4/v4-09-power-by-device.webp" width="100%" alt="עלות לפי מכשיר"></a><br><sub><b>עלות לפי מכשיר</b></sub></td>
+<td width="20%" valign="top"><a href="assets/v4/v4-10-floorplan.webp"><img src="assets/v4/v4-10-floorplan.webp" width="100%" alt="תוכנית עם מצב חי"></a><br><sub><b>תוכנית עם מצב חי</b></sub></td>
 </tr>
 </table>
 
